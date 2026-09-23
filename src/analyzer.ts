@@ -118,3 +118,72 @@ const FULLWIDTH_DOMAIN_RE = /[０-９Ａ-Ｚａ-ｚ．]{4,}/g;
 const ASCII_DOMAIN_RE = /\b(?:WWW\.)[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
 const HTTP_URL_RE = /https?:\/\/[^\s<>()\[\]]+/gi;
 const MARKDOWN_IMAGE_RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
+
+export function extractLinks(text: string): LinkReference[] {
+  const lines = text.split(/\r\n|\n|\r/);
+  const links: LinkReference[] = [];
+  const seen = new Set<string>();
+  const push = (raw: string, kind: LinkKind, line: number, normalized?: string) => {
+    const value = normalized ?? normalizeFullwidth(raw);
+    const key = `${line}:${kind}:${value}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    links.push({ raw, normalized: value, kind, line });
+  };
+
+  lines.forEach((lineText, index) => {
+    const line = index + 1;
+    for (const match of lineText.matchAll(HTTP_URL_RE)) {
+      push(match[0], 'http-url', line);
+    }
+    for (const match of lineText.matchAll(MARKDOWN_IMAGE_RE)) {
+      push(match[2], 'markdown-image', line);
+    }
+    for (const match of lineText.matchAll(FULLWIDTH_DOMAIN_RE)) {
+      const normalized = normalizeFullwidth(match[0]);
+      if (normalized.includes('.') && !normalized.startsWith('.')) {
+        push(match[0], 'fullwidth-domain', line, normalized);
+      }
+    }
+    const stripped = lineText.replace(FULLWIDTH_DOMAIN_RE, ' ');
+    for (const match of stripped.matchAll(ASCII_DOMAIN_RE)) {
+      push(match[0], 'ascii-domain', line, match[0].toUpperCase());
+    }
+  });
+  return links;
+}
+
+export function countDomainOccurrences(text: string): Record<string, number> {
+  const domains: Record<string, number> = {};
+  const normalized = normalizeFullwidth(text);
+  const domainRe = /\b(?:WWW\.)?[A-Z0-9-]+\.[A-Z]{2,}(?:\.[A-Z]{2,})?\b/gi;
+  for (const match of normalized.matchAll(domainRe)) {
+    const domain = match[0].toUpperCase().replace(/^WWW\./, '');
+    domains[domain] = (domains[domain] ?? 0) + 1;
+  }
+  return Object.fromEntries(
+    Object.entries(domains).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
+  );
+}
+
+export function extractMetadata(text: string): Metadata {
+  const lines = text.split(/\r\n|\n|\r/);
+  const heading = lines.find((line) => /<h1[^>]*>/i.test(line));
+  const title = heading
+    ? heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || null
+    : null;
+  const updateLine = lines.find((line) => /更新时间[：:]/.test(line));
+  const updateTimeMatch = updateLine?.match(/更新时间[：:]\s*(\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2}:\d{2})?)/);
+  const authorMatch = updateLine?.match(/更新时间[：:]\s*\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2}:\d{2})?\s+(\S+)/);
+  const digestHeader =
+    lines.find((line) => /AI Builders Digest/i.test(line))?.trim() ?? null;
+  return {
+    title,
+    updateTime: updateTimeMatch?.[1] ?? null,
+    updateAuthorToken: authorMatch?.[1] ?? null,
+    digestHeader,
+    digestEntries: (text.match(/原标题[：:]/g) ?? []).length,
+    promotionalKeywordEntries: (text.match(/✅网[：:]/g) ?? []).length,
+    externalImages: (text.match(/!\[[^\]]*\]\([^)]+\)/g) ?? []).length,
+  };
+}
