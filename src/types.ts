@@ -54,3 +54,18 @@ export interface Metadata {
   externalImages: number;
 }
 
+export interface SectionRange {
+  name: string;
+  startLine: number;
+  endLine: number;
+}
+
+export interface AnalysisReport {
+  inventory: FileInventory;
+  metadata: Metadata;
+  sections: SectionRange[];
+  domains: Record<string, number>;
+  links: LinkReference[];
+  issues: Issue[];
+}
+
