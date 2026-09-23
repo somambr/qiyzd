@@ -18,3 +18,22 @@ export interface EncodingInfo {
   loneLfCount: number;
   trailingNewline: boolean;
 }
+
+export interface FileInventory {
+  path: string;
+  bytes: number;
+  characters: number;
+  lines: number;
+  nonEmptyLines: number;
+  sha256: string;
+  encoding: EncodingInfo;
+}
+
+export interface Issue {
+  code: string;
+  severity: IssueSeverity;
+  message: string;
+  count: number;
+  examples: string[];
+}
+
