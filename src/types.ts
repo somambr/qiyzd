@@ -37,3 +37,20 @@ export interface Issue {
   examples: string[];
 }
 
+export interface LinkReference {
+  raw: string;
+  normalized: string;
+  kind: LinkKind;
+  line: number;
+}
+
+export interface Metadata {
+  title: string | null;
+  updateTime: string | null;
+  updateAuthorToken: string | null;
+  digestHeader: string | null;
+  digestEntries: number;
+  promotionalKeywordEntries: number;
+  externalImages: number;
+}
+
