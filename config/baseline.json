@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-23",
+  "milestone": "1 - 基线盘点与目录重构",
+  "preservation": {
+    "policy": "byte-exact",
+    "originalPath": "2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+    "archivedPath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+    "sha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+    "bytes": 20285,
+    "characters": 8449,
+    "lines": 455,
+    "nonEmptyLines": 243,
+    "encoding": "utf-8",
+    "bom": false,
+    "lineEnding": "CRLF",
+    "crlfCount": 454,
+    "lfCount": 454,
+    "nullBytes": 0
+  },
+  "metadata": {
+    "filenameTitle": "2026玩家公告：01彩票安卓版版下载-国汇财经",
+    "updateTime": "2026-09-24 11:09:40",
+    "updateAuthorToken": "耀鑫ODNQXHR浩安",
+    "digestHeader": "AI Builders Digest 今日热点快报  更新时间:2026-09-242026-09-24 11:09",
+    "digestEntries": 18,
+    "promotionalKeywordEntries": 151,
+    "externalImages": 1,
+    "title": "免费技巧，两期必中，轻松上岸: WWW.66JX.CC 点击进入注册即可"
+  },
+  "sections": [
+    { "name": "promotional-banner", "startLine": 1, "endLine": 1 },
+    { "name": "narrative-and-links", "startLine": 2, "endLine": 72 },
+    { "name": "keyword-list", "startLine": 73, "endLine": 373 },
+    { "name": "digest-feed", "startLine": 376, "endLine": 455 }
+  ],
+  "knownDomains": {
+    "66RY.VIP": "fullwidth+ascii",
+    "98RY.VIP": "fullwidth+ascii",
+    "98RY.CC": "fullwidth+ascii",
+    "66JX.CC": "ascii",
+    "gips0.baidu.com": "https-image"
+  },
+  "domainCounts": {
+    "66RY.VIP": 104,
+    "98RY.VIP": 54,
+    "98RY.CC": 3,
+    "66JX.CC": 2,
+    "30.CC": 1,
+    "GIPS0.BAIDU.COM": 1
+  },
+  "issueCounts": {
+    "ENCODING_CRLF": 454,
+    "LINK_FULLWIDTH_DOMAIN": 156,
+    "LINK_ASCII_BARE": 6,
+    "HTML_NESTED_HEADING": 1,
+    "IMAGE_ALT_BRACES": 1,
+    "METADATA_DUPLICATE_DATE": 1,
+    "STRUCTURE_EMPTY_LINK": 18,
+    "STRUCTURE_DUPLICATE_PROMO": 1,
+    "STRUCTURE_MIXED_TOPICS": 1
+  },
+  "notes": [
+    "The archived file is spam/gambling promotional content preserved strictly as an audit baseline; no endorsement or active link promotion is implied.",
+    "All normalization and remediation work operates on derived artifacts under content/ and never mutates the archived byte-exact original."
+  ]
+}
