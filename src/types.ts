@@ -69,3 +69,29 @@ export interface AnalysisReport {
   issues: Issue[];
 }
 
+export interface BaselineConfig {
+  schemaVersion: number;
+  recordedAt: string;
+  milestone: string;
+  preservation: {
+    policy: string;
+    originalPath: string;
+    archivedPath: string;
+    sha256: string;
+    bytes: number;
+    characters: number;
+    lines: number;
+    nonEmptyLines: number;
+    encoding: string;
+    bom: boolean;
+    lineEnding: LineEnding;
+    crlfCount: number;
+    lfCount: number;
+    nullBytes: number;
+  };
+  metadata: Metadata;
+  sections: SectionRange[];
+  knownDomains: Record<string, string>;
+  issueCounts: Record<string, number>;
+  notes: string[];
+}
