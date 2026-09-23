@@ -58,3 +58,63 @@ export function detectLineEnding(text: string): EncodingInfo['lineEnding'] {
   if (crlf === 0 && loneCr === 0) return 'LF';
   return 'MIXED';
 }
+
+export function analyzeEncoding(bytes: Uint8Array): EncodingInfo {
+  if (bytes.length > MAX_DOCUMENT_BYTES) {
+    throw new DocumentAnalysisError(
+      `Document exceeds maximum size of ${MAX_DOCUMENT_BYTES} bytes`,
+    );
+  }
+  const hasBom =
+    bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
+  const hasNullBytes = bytes.includes(0);
+  let validUtf8 = true;
+  let text = '';
+  try {
+    text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    validUtf8 = false;
+    text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+  }
+  const body = hasBom ? text.slice(1) : text;
+  const crlfCount = (body.match(/\r\n/g) ?? []).length;
+  const loneLfCount = (body.match(/(?<!\r)\n/g) ?? []).length;
+  return {
+    encoding: 'utf-8',
+    validUtf8,
+    hasBom,
+    hasNullBytes,
+    lineEnding: detectLineEnding(body),
+    crlfCount,
+    loneLfCount,
+    trailingNewline: body.length > 0 && (body.endsWith('\n') || body.endsWith('\r')),
+  };
+}
+
+export function buildInventory(path: string, bytes: Uint8Array): FileInventory {
+  if (bytes.length > MAX_DOCUMENT_BYTES) {
+    throw new DocumentAnalysisError(
+      `Document exceeds maximum size of ${MAX_DOCUMENT_BYTES} bytes`,
+    );
+  }
+  const encoding = analyzeEncoding(bytes);
+  const text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+  const body = encoding.hasBom ? text.slice(1) : text;
+  const lines = body.split(/\r\n|\n|\r/);
+  const hasTrailing = lines.length > 1 && lines[lines.length - 1] === '';
+  const logicalLines = hasTrailing ? lines.slice(0, -1) : lines;
+  return {
+    path,
+    bytes: bytes.length,
+    characters: body.length,
+    lines: logicalLines.length,
+    nonEmptyLines: logicalLines.filter((line) => line.trim().length > 0).length,
+    sha256: createHash('sha256').update(bytes).digest('hex'),
+    encoding,
+  };
+}
+
+const FULLWIDTH_DOMAIN_RE = /[０-９Ａ-Ｚａ-ｚ．]{4,}/g;
+const ASCII_DOMAIN_RE = /\b(?:WWW\.)[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
+const HTTP_URL_RE = /https?:\/\/[^\s<>()\[\]]+/gi;
+const MARKDOWN_IMAGE_RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
