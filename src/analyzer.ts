@@ -187,3 +187,31 @@ export function extractMetadata(text: string): Metadata {
     externalImages: (text.match(/!\[[^\]]*\]\([^)]+\)/g) ?? []).length,
   };
 }
+
+export function detectSections(text: string): SectionRange[] {
+  const lines = text.split(/\r\n|\n|\r/);
+  const findStart = (predicate: (line: string) => boolean) =>
+    lines.findIndex(predicate) + 1;
+  const promoStart = findStart((line) => /✅网[：:]/.test(line));
+  const digestStart = findStart((line) => /AI Builders Digest/i.test(line));
+  const sections: SectionRange[] = [];
+  if (promoStart > 0) {
+    sections.push({ name: 'promotional-banner', startLine: 1, endLine: promoStart - 1 });
+    sections.push({
+      name: 'keyword-list',
+      startLine: promoStart,
+      endLine: digestStart > 0 ? digestStart - 1 : lines.length,
+    });
+  } else {
+    sections.push({
+      name: 'narrative',
+      startLine: 1,
+      endLine: digestStart > 0 ? digestStart - 1 : lines.length,
+    });
+  }
+  if (digestStart > 0) {
+    sections.push({ name: 'digest-feed', startLine: digestStart, endLine: lines.length });
+  }
+  return sections;
+}
+
