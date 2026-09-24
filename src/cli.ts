@@ -117,3 +117,14 @@ export function runCli(args: string[]): { code: number; stdout: string; stderr: 
     };
   }
 }
+
+const isDirectRun =
+  process.argv[1] !== undefined &&
+  /cli\.(ts|mjs|js)$/.test(process.argv[1].replace(/\\/g, '/'));
+
+if (isDirectRun) {
+  const result = runCli(process.argv.slice(2));
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  process.exitCode = result.code;
+}
