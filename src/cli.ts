@@ -38,3 +38,11 @@ export function parseArgs(args: string[]): CliOptions {
   }
   return { input, format, strict };
 }
+
+export class CliUsageError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'CliUsageError';
+  }
+}
+
