@@ -73,3 +73,47 @@ export function renderReport(report: AnalysisReport, options: CliOptions): strin
     : formatTextReport(report);
 }
 
+export function runCli(args: string[]): { code: number; stdout: string; stderr: string } {
+  try {
+    const options = parseArgs(args);
+    if (options.input === '--help') {
+      return {
+        code: 0,
+        stdout: 'Usage: node src/cli.ts <file> [--json|--text] [--strict]\n',
+        stderr: '',
+      };
+    }
+    const path = resolve(options.input);
+    if (!existsSync(path)) {
+      return { code: 2, stdout: '', stderr: `Input file not found: ${path}\n` };
+    }
+    if (!statSync(path).isFile()) {
+      return { code: 2, stdout: '', stderr: `Input path is not a file: ${path}\n` };
+    }
+    const report = analyzeFile(path);
+    const stdout = renderReport(report, options);
+    if (options.strict && report.issues.some((i) => i.severity === 'error')) {
+      return { code: 1, stdout, stderr: 'Strict mode: error-level issues found\n' };
+    }
+    return { code: 0, stdout, stderr: '' };
+  } catch (error) {
+    if (error instanceof CliUsageError) {
+      if (error.message === 'help') {
+        return {
+          code: 0,
+          stdout: 'Usage: node src/cli.ts <file> [--json|--text] [--strict]\n',
+          stderr: '',
+        };
+      }
+      return { code: 2, stdout: '', stderr: `${error.message}\n` };
+    }
+    if (error instanceof DocumentAnalysisError) {
+      return { code: 1, stdout: '', stderr: `${error.message}\n` };
+    }
+    return {
+      code: 1,
+      stdout: '',
+      stderr: `Unexpected failure: ${error instanceof Error ? error.message : String(error)}\n`,
+    };
+  }
+}
