@@ -1,0 +1,188 @@
+{
+  "documentType": "migration-map",
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-28T00:00:00Z",
+  "sourceArchive": {
+    "path": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+    "sha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+    "bytes": 20285,
+    "characters": 8449,
+    "lines": 455,
+    "encoding": "utf-8",
+    "lineEnding": "CRLF",
+    "bom": false,
+    "baselineSchemaVersion": 1
+  },
+  "transformations": [
+    {
+      "id": "R01-NFKC-ASCII",
+      "description": "Normalize fullwidth alphanumerics and fullwidth dot to ASCII/NFKC."
+    },
+    {
+      "id": "R02-LF-UTF8-NOBOM",
+      "description": "Emit derived artifacts as UTF-8 without BOM using LF line endings."
+    },
+    {
+      "id": "R03-DEFANG-LINKS",
+      "description": "Convert domains and URLs into non-clickable defanged host tokens."
+    },
+    {
+      "id": "R04-ISO-DATE",
+      "description": "Normalize document timestamps to YYYY-MM-DD and validate the calendar date."
+    },
+    {
+      "id": "R05-HTML-HEADING",
+      "description": "Unwrap nested <strong><h1> heading into a plain title string."
+    },
+    {
+      "id": "R06-KEYWORD-TABLE",
+      "description": "Split keyword-list lines into keyword, domain, defanged host and source line."
+    },
+    {
+      "id": "R07-DIGEST-RECORDS",
+      "description": "Group 原标题/简介/原文链接 triplets into structured digest entries."
+    }
+  ],
+  "fieldMappings": [
+    {
+      "target": "title",
+      "source": "<h1> heading inside <strong>",
+      "rule": "R05-HTML-HEADING"
+    },
+    {
+      "target": "normalizedTitle",
+      "source": "title",
+      "rule": "R01-NFKC-ASCII + strip promotional domain and CTA"
+    },
+    {
+      "target": "date",
+      "source": "更新时间 / AI Builders Digest header",
+      "rule": "R04-ISO-DATE"
+    },
+    {
+      "target": "source",
+      "source": "baseline.metadata.filenameTitle or digest header",
+      "rule": "NFC whitespace collapse"
+    },
+    {
+      "target": "sourceSha256",
+      "source": "archive/legacy byte-exact file",
+      "rule": "SHA-256 verification against baseline"
+    },
+    {
+      "target": "links[].normalized",
+      "source": "fullwidth/ascii/http/markdown links",
+      "rule": "R01-NFKC-ASCII + R03-DEFANG-LINKS"
+    },
+    {
+      "target": "keywords[]",
+      "source": "✅网： lines 73-373",
+      "rule": "R06-KEYWORD-TABLE"
+    },
+    {
+      "target": "digestItems[]",
+      "source": "原标题/简介/原文链接 lines 376-455",
+      "rule": "R07-DIGEST-RECORDS"
+    }
+  ],
+  "mappings": [
+    {
+      "entryId": "legacy-announcement-20260924",
+      "legacyPath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+      "legacySections": [
+        "promotional-banner",
+        "narrative-and-links"
+      ],
+      "legacyLines": [
+        {
+          "startLine": 1,
+          "endLine": 72
+        }
+      ],
+      "strategy": "extract-and-defang",
+      "ruleIds": [
+        "R01-NFKC-ASCII",
+        "R02-LF-UTF8-NOBOM",
+        "R03-DEFANG-LINKS",
+        "R04-ISO-DATE",
+        "R05-HTML-HEADING"
+      ],
+      "preservedOriginal": true
+    },
+    {
+      "entryId": "legacy-keyword-list-20260924",
+      "legacyPath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+      "legacySections": [
+        "keyword-list"
+      ],
+      "legacyLines": [
+        {
+          "startLine": 73,
+          "endLine": 373
+        }
+      ],
+      "strategy": "normalize-list",
+      "ruleIds": [
+        "R01-NFKC-ASCII",
+        "R02-LF-UTF8-NOBOM",
+        "R03-DEFANG-LINKS",
+        "R04-ISO-DATE",
+        "R06-KEYWORD-TABLE"
+      ],
+      "preservedOriginal": true
+    },
+    {
+      "entryId": "legacy-digest-feed-20260924",
+      "legacyPath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+      "legacySections": [
+        "digest-feed"
+      ],
+      "legacyLines": [
+        {
+          "startLine": 376,
+          "endLine": 455
+        }
+      ],
+      "strategy": "normalize-digest",
+      "ruleIds": [
+        "R01-NFKC-ASCII",
+        "R02-LF-UTF8-NOBOM",
+        "R03-DEFANG-LINKS",
+        "R04-ISO-DATE",
+        "R07-DIGEST-RECORDS"
+      ],
+      "preservedOriginal": true
+    }
+  ],
+  "sectionMappings": [
+    {
+      "name": "promotional-banner",
+      "startLine": 1,
+      "endLine": 1,
+      "targetId": "legacy-announcement-20260924"
+    },
+    {
+      "name": "narrative-and-links",
+      "startLine": 2,
+      "endLine": 72,
+      "targetId": "legacy-announcement-20260924"
+    },
+    {
+      "name": "keyword-list",
+      "startLine": 73,
+      "endLine": 373,
+      "targetId": "legacy-keyword-list-20260924"
+    },
+    {
+      "name": "digest-feed",
+      "startLine": 376,
+      "endLine": 455,
+      "targetId": "legacy-digest-feed-20260924"
+    }
+  ],
+  "verification": {
+    "archiveUnmodified": true,
+    "sha256MatchesBaseline": true,
+    "derivedArtifactsOnly": true
+  }
+}
