@@ -1,0 +1,2432 @@
+{
+  "documentType": "content-index",
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-28T00:00:00Z",
+  "encoding": "utf-8",
+  "lineEnding": "LF",
+  "bom": false,
+  "sourceArchive": {
+    "path": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+    "sha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+    "bytes": 20285,
+    "characters": 8449,
+    "lines": 455,
+    "encoding": "utf-8",
+    "lineEnding": "CRLF",
+    "bom": false,
+    "baselineSchemaVersion": 1
+  },
+  "entries": [
+    {
+      "id": "legacy-announcement-20260924",
+      "title": "免费技巧，两期必中，轻松上岸: WWW.66JX.CC 点击进入注册即可",
+      "normalizedTitle": "免费技巧，两期必中，轻松上岸",
+      "date": "2026-09-24",
+      "dateSource": "document-update-time",
+      "source": "2026玩家公告：01彩票安卓版版下载-国汇财经",
+      "sourcePath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+      "sourceSha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+      "sourceLines": {
+        "startLine": 1,
+        "endLine": 72
+      },
+      "category": "legacy-announcement",
+      "status": "archived-normalized",
+      "path": "content/announcements/legacy-announcement-20260924.md",
+      "encoding": "utf-8",
+      "lineEnding": "LF",
+      "bom": false,
+      "frontMatter": {
+        "id": "legacy-announcement-20260924",
+        "title": "免费技巧，两期必中，轻松上岸",
+        "date": "2026-09-24",
+        "source": "2026玩家公告：01彩票安卓版版下载-国汇财经",
+        "sourceSha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+        "encoding": "utf-8",
+        "lineEnding": "LF",
+        "defangedLinks": true,
+        "category": "legacy-announcement",
+        "tags": [
+          "archived",
+          "normalized",
+          "gambling-promotion"
+        ]
+      },
+      "links": [
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 1,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 1,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＣＣ",
+          "normalized": "98ry[.]cc",
+          "kind": "fullwidth-domain",
+          "line": 1,
+          "defanged": true
+        },
+        {
+          "raw": "WWW.66JX.CC",
+          "normalized": "66jx[.]cc",
+          "kind": "ascii-domain",
+          "line": 3,
+          "defanged": true
+        },
+        {
+          "raw": "WWW.98RY.VIP",
+          "normalized": "98ry[.]vip",
+          "kind": "ascii-domain",
+          "line": 6,
+          "defanged": true
+        },
+        {
+          "raw": "WWW.98RY.CC",
+          "normalized": "98ry[.]cc",
+          "kind": "ascii-domain",
+          "line": 8,
+          "defanged": true
+        },
+        {
+          "raw": "https://gips0.baidu.com/it/u=2037376619,304691256&fm=3066",
+          "normalized": "gips0[.]baidu.com/it/u=2037376619,304691256&fm=3066",
+          "kind": "http-url",
+          "line": 20,
+          "defanged": true
+        },
+        {
+          "raw": "https://gips0.baidu.com/it/u=2037376619,304691256&fm=3066",
+          "normalized": "gips0[.]baidu.com/it/u=2037376619,304691256&fm=3066",
+          "kind": "markdown-image",
+          "line": 20,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 55,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 55,
+          "defanged": true
+        },
+        {
+          "raw": "WWW.66JX.CC",
+          "normalized": "66jx[.]cc",
+          "kind": "ascii-domain",
+          "line": 67,
+          "defanged": true
+        },
+        {
+          "raw": "WWW.98RY.VIP",
+          "normalized": "98ry[.]vip",
+          "kind": "ascii-domain",
+          "line": 69,
+          "defanged": true
+        },
+        {
+          "raw": "WWW.98RY.CC",
+          "normalized": "98ry[.]cc",
+          "kind": "ascii-domain",
+          "line": 71,
+          "defanged": true
+        }
+      ],
+      "keywords": [],
+      "digestItems": [],
+      "tags": [
+        "archived",
+        "normalized",
+        "gambling-promotion"
+      ],
+      "migration": {
+        "entryId": "legacy-announcement-20260924",
+        "legacyPath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+        "legacySections": [
+          "promotional-banner",
+          "narrative-and-links"
+        ],
+        "legacyLines": [
+          {
+            "startLine": 1,
+            "endLine": 72
+          }
+        ],
+        "strategy": "extract-and-defang",
+        "ruleIds": [
+          "R01-NFKC-ASCII",
+          "R02-LF-UTF8-NOBOM",
+          "R03-DEFANG-LINKS",
+          "R04-ISO-DATE",
+          "R05-HTML-HEADING"
+        ],
+        "preservedOriginal": true
+      }
+    },
+    {
+      "id": "legacy-keyword-list-20260924",
+      "title": "关键词推广清单（归档归一）",
+      "normalizedTitle": "关键词推广清单",
+      "date": "2026-09-24",
+      "dateSource": "document-update-time",
+      "source": "2026玩家公告：01彩票安卓版版下载-国汇财经",
+      "sourcePath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+      "sourceSha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+      "sourceLines": {
+        "startLine": 73,
+        "endLine": 373
+      },
+      "category": "legacy-keyword-list",
+      "status": "archived-normalized",
+      "path": "content/announcements/legacy-keyword-list-20260924.md",
+      "encoding": "utf-8",
+      "lineEnding": "LF",
+      "bom": false,
+      "frontMatter": {
+        "id": "legacy-keyword-list-20260924",
+        "title": "关键词推广清单",
+        "date": "2026-09-24",
+        "source": "2026玩家公告：01彩票安卓版版下载-国汇财经",
+        "sourceSha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+        "encoding": "utf-8",
+        "lineEnding": "LF",
+        "defangedLinks": true,
+        "category": "legacy-keyword-list",
+        "keywordCount": 151,
+        "tags": [
+          "archived",
+          "normalized",
+          "keyword-list"
+        ]
+      },
+      "links": [
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 73,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 75,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 77,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 79,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 81,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 83,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 85,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 87,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 89,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 91,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 93,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 95,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 97,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 99,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 101,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 103,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 105,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 107,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 109,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 111,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 113,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 115,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 117,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 119,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 121,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 123,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 125,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 127,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 129,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 131,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 133,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 135,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 137,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 139,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 141,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 143,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 145,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 147,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 149,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 151,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 153,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 155,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 157,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 159,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 161,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 163,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 165,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 167,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 169,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 171,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 173,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 175,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 177,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 179,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 181,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 183,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 185,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 187,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 189,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 191,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 193,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 195,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 197,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 199,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 201,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 203,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 205,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 207,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 209,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 211,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 213,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 215,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 217,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 219,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 221,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 223,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 225,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 227,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 229,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 231,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 233,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 235,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 237,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 239,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 241,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 243,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 245,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 247,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 249,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 251,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 253,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 255,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 257,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 259,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 261,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 263,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 265,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 267,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 269,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 271,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 273,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 275,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 277,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 279,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 281,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 283,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 285,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 287,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 289,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 291,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 293,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 295,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 297,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 299,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 301,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 303,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 305,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 307,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 309,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 311,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 313,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 315,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 317,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 319,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 321,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 323,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 325,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 327,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 329,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 331,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 333,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 335,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 337,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 339,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 341,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 343,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 345,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 347,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 349,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 351,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 353,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 355,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 357,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 359,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 361,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 363,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 365,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 367,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 369,
+          "defanged": true
+        },
+        {
+          "raw": "９８ＲＹ．ＶＩＰ",
+          "normalized": "98ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 371,
+          "defanged": true
+        },
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 373,
+          "defanged": true
+        }
+      ],
+      "keywords": [
+        {
+          "keyword": "开心彩-安全购彩app",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 73
+        },
+        {
+          "keyword": "乐发lv彩票官方app娱乐",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 75
+        },
+        {
+          "keyword": "998彩票-彩票入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 77
+        },
+        {
+          "keyword": "神彩网彩票welcome",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 79
+        },
+        {
+          "keyword": "彩票论坛官方app娱乐",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 81
+        },
+        {
+          "keyword": "3550娱乐彩票welcome彩票大厅",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 83
+        },
+        {
+          "keyword": "豪运国际彩票welcome彩票登录",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 85
+        },
+        {
+          "keyword": "盛世国际大厅app手机版",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 87
+        },
+        {
+          "keyword": "二号彩-平台入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 89
+        },
+        {
+          "keyword": "657cc彩票~彩票官网入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 91
+        },
+        {
+          "keyword": "金满地彩票-welcome彩票大厅",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 93
+        },
+        {
+          "keyword": "恒发彩票大厅pp官方版",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 95
+        },
+        {
+          "keyword": "500彩娱乐官方APP入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 97
+        },
+        {
+          "keyword": "苹果彩票网(旧版本)",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 99
+        },
+        {
+          "keyword": "银河彩票娱乐",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 101
+        },
+        {
+          "keyword": "30.cc娱乐正规购彩首页",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 103
+        },
+        {
+          "keyword": "大发快盈注册入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 105
+        },
+        {
+          "keyword": "吉彩娱乐彩票-用户注册",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 107
+        },
+        {
+          "keyword": "CC宝官方app娱乐",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 109
+        },
+        {
+          "keyword": "105彩票购彩官方",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 111
+        },
+        {
+          "keyword": "109娱乐大厅app手机版",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 113
+        },
+        {
+          "keyword": "凤凰VIPwelcome彩票官方",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 115
+        },
+        {
+          "keyword": "新华彩票官方app登录",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 117
+        },
+        {
+          "keyword": "神彩VIlapp彩票官方",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 119
+        },
+        {
+          "keyword": "552cc彩票官网app下载",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 121
+        },
+        {
+          "keyword": "978cc彩票-娱乐助手",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 123
+        },
+        {
+          "keyword": "久赢彩票APP的最新版本更新内容",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 125
+        },
+        {
+          "keyword": "必赢国际~彩票官网",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 127
+        },
+        {
+          "keyword": "信彩彩票登录中心",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 129
+        },
+        {
+          "keyword": "767娱乐正规购彩官方",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 131
+        },
+        {
+          "keyword": "彩民之家~welcome彩票中心",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 133
+        },
+        {
+          "keyword": "58彩票大厅app手机版",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 135
+        },
+        {
+          "keyword": "金鼎国际彩票welcome登录",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 137
+        },
+        {
+          "keyword": "9831彩票网站",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 139
+        },
+        {
+          "keyword": "大彩神平台",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 141
+        },
+        {
+          "keyword": "425彩票购彩中心",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 143
+        },
+        {
+          "keyword": "投投彩票网站入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 145
+        },
+        {
+          "keyword": "鸿运彩票平台welcome",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 147
+        },
+        {
+          "keyword": "凤凰vi彩票平台welcome",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 149
+        },
+        {
+          "keyword": "天天赢彩票购彩入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 151
+        },
+        {
+          "keyword": "合彩网welcome官网",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 153
+        },
+        {
+          "keyword": "快3网彩票-官方入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 155
+        },
+        {
+          "keyword": "3799彩票彩票中心",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 157
+        },
+        {
+          "keyword": "355彩票平台",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 159
+        },
+        {
+          "keyword": "皇马购彩注册入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 161
+        },
+        {
+          "keyword": "3625全民彩(旧版本)",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 163
+        },
+        {
+          "keyword": "633彩票-登录welcome",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 165
+        },
+        {
+          "keyword": "金汇彩正规购彩平台",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 167
+        },
+        {
+          "keyword": "总掌柜彩票~安全购彩",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 169
+        },
+        {
+          "keyword": "leyu乐鱼体育彩票网站",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 171
+        },
+        {
+          "keyword": "幸运国际彩票购彩中心",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 173
+        },
+        {
+          "keyword": "吉彩网网站",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 175
+        },
+        {
+          "keyword": "676彩票官方",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 177
+        },
+        {
+          "keyword": "鸿昇网官方app购彩",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 179
+        },
+        {
+          "keyword": "160娱乐登录入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 181
+        },
+        {
+          "keyword": "彩票1077首页",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 183
+        },
+        {
+          "keyword": "分分彩-安全购彩",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 185
+        },
+        {
+          "keyword": "东方彩票~彩票平台",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 187
+        },
+        {
+          "keyword": "688cc彩票正规购彩中心",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 189
+        },
+        {
+          "keyword": "144牛彩-官网入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 191
+        },
+        {
+          "keyword": "全球购彩-用户注册",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 193
+        },
+        {
+          "keyword": "恒发彩票正规购彩平台",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 195
+        },
+        {
+          "keyword": "中华彩票~welcome中心",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 197
+        },
+        {
+          "keyword": "109娱乐-官方app",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 199
+        },
+        {
+          "keyword": "娱乐中心彩票welcome彩票大厅入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 201
+        },
+        {
+          "keyword": "welcome购彩大厅购彩中心",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 203
+        },
+        {
+          "keyword": "亚投彩票-安全购彩app",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 205
+        },
+        {
+          "keyword": "福彩堂-平台入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 207
+        },
+        {
+          "keyword": "百利彩票首页(welcome)官方网站",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 209
+        },
+        {
+          "keyword": "彩票汇APP官方入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 211
+        },
+        {
+          "keyword": "61彩集团APP官方入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 213
+        },
+        {
+          "keyword": "苹果彩票网官网app下载",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 215
+        },
+        {
+          "keyword": "DIII彩乐园-彩票大厅",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 217
+        },
+        {
+          "keyword": "大众彩票官方APP下载",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 219
+        },
+        {
+          "keyword": "552cc彩票welcome大厅",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 221
+        },
+        {
+          "keyword": "中华彩票welcome彩票官网",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 223
+        },
+        {
+          "keyword": "购彩大厅官网下载",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 225
+        },
+        {
+          "keyword": "购彩大厅购彩入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 227
+        },
+        {
+          "keyword": "快盈网站入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 229
+        },
+        {
+          "keyword": "8258彩票-官网入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 231
+        },
+        {
+          "keyword": "500彩娱乐-welcome登录",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 233
+        },
+        {
+          "keyword": "开心100welcome彩票官方",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 235
+        },
+        {
+          "keyword": "千亿彩票登录中心",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 237
+        },
+        {
+          "keyword": "3378彩票网彩票app下载",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 239
+        },
+        {
+          "keyword": "3378彩票网正规购彩平台",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 241
+        },
+        {
+          "keyword": "109cc彩票官方",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 243
+        },
+        {
+          "keyword": "1368彩票-登录welcome首页",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 245
+        },
+        {
+          "keyword": "857彩票娱乐-登录welcome首页",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 247
+        },
+        {
+          "keyword": "1077cc彩票购彩入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 249
+        },
+        {
+          "keyword": "1516购彩网站官方下载",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 251
+        },
+        {
+          "keyword": "三号娱乐-登录welcome购彩大厅",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 253
+        },
+        {
+          "keyword": "凤彩网首页",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 255
+        },
+        {
+          "keyword": "彩八彩票彩票app下载",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 257
+        },
+        {
+          "keyword": "大众彩票官方welcome",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 259
+        },
+        {
+          "keyword": "盛世彩票注册入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 261
+        },
+        {
+          "keyword": "第1彩票官网首页",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 263
+        },
+        {
+          "keyword": "4G娱乐彩票官方app平台",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 265
+        },
+        {
+          "keyword": "106彩票网站",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 267
+        },
+        {
+          "keyword": "凤凰购彩娱乐",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 269
+        },
+        {
+          "keyword": "开心100彩票入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 271
+        },
+        {
+          "keyword": "500彩-官网入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 273
+        },
+        {
+          "keyword": "彩神网彩票平台",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 275
+        },
+        {
+          "keyword": "优乐彩正规购彩官方",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 277
+        },
+        {
+          "keyword": "辉煌彩票登录注册",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 279
+        },
+        {
+          "keyword": "富彩官网大厅",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 281
+        },
+        {
+          "keyword": "富彩网~welcome中心",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 283
+        },
+        {
+          "keyword": "鼎胜彩票-娱乐助手",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 285
+        },
+        {
+          "keyword": "1755彩票-登录welcome购彩大厅",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 287
+        },
+        {
+          "keyword": "凤凰大厅购彩中心",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 289
+        },
+        {
+          "keyword": "吉彩彩票官方app登录",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 291
+        },
+        {
+          "keyword": "777彩票welcome购彩大厅",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 293
+        },
+        {
+          "keyword": "1588cc彩票-彩票官网",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 295
+        },
+        {
+          "keyword": "乐盈彩票-官网入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 297
+        },
+        {
+          "keyword": "天天彩神正规购彩平台",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 299
+        },
+        {
+          "keyword": "彩票汇平台",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 301
+        },
+        {
+          "keyword": "彩名堂-购彩大厅",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 303
+        },
+        {
+          "keyword": "亚投彩票welcome入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 305
+        },
+        {
+          "keyword": "中彩彩票-官方app",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 307
+        },
+        {
+          "keyword": "878cc彩票官方app登录",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 309
+        },
+        {
+          "keyword": "玩彩网官网",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 311
+        },
+        {
+          "keyword": "33彩票app登录",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 313
+        },
+        {
+          "keyword": "乐发2官方app登录",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 315
+        },
+        {
+          "keyword": "688cc~平台welcome",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 317
+        },
+        {
+          "keyword": "百瑞彩票大厅app手机版",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 319
+        },
+        {
+          "keyword": "937彩票welcome登录入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 321
+        },
+        {
+          "keyword": "华夏彩票彩票入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 323
+        },
+        {
+          "keyword": "u28彩票官网下载",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 325
+        },
+        {
+          "keyword": "新华彩票welcome入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 327
+        },
+        {
+          "keyword": "购彩中心大厅9123登录入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 329
+        },
+        {
+          "keyword": "大众彩官方app网站",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 331
+        },
+        {
+          "keyword": "广东彩票~welcome彩票",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 333
+        },
+        {
+          "keyword": "购彩网-登录welcome首页",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 335
+        },
+        {
+          "keyword": "160彩票官方app购彩",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 337
+        },
+        {
+          "keyword": "分分彩彩票平台",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 339
+        },
+        {
+          "keyword": "五彩堂彩票网站入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 341
+        },
+        {
+          "keyword": "1分快3彩票网站入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 343
+        },
+        {
+          "keyword": "58娱乐彩票官方app网站",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 345
+        },
+        {
+          "keyword": "竞彩彩票-彩票大厅",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 347
+        },
+        {
+          "keyword": "301彩票官方大厅",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 349
+        },
+        {
+          "keyword": "8219彩票用户注册",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 351
+        },
+        {
+          "keyword": "吉彩网welcome入口",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 353
+        },
+        {
+          "keyword": "5079幸运彩票娱乐平台",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 355
+        },
+        {
+          "keyword": "快彩彩票彩票中心",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 357
+        },
+        {
+          "keyword": "合彩网-登录welcome购彩大厅",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 359
+        },
+        {
+          "keyword": "U7彩票注册入口",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 361
+        },
+        {
+          "keyword": "二号彩安全购彩",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 363
+        },
+        {
+          "keyword": "伍富彩平台",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 365
+        },
+        {
+          "keyword": "901娱乐-welcome大厅",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 367
+        },
+        {
+          "keyword": "亚投平台app彩票官方",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 369
+        },
+        {
+          "keyword": "盛世彩票娱乐",
+          "domain": "98RY.VIP",
+          "defanged": "98ry[.]vip",
+          "line": 371
+        },
+        {
+          "keyword": "九航彩票welcome注册",
+          "domain": "66RY.VIP",
+          "defanged": "66ry[.]vip",
+          "line": 373
+        }
+      ],
+      "digestItems": [],
+      "tags": [
+        "archived",
+        "normalized",
+        "keyword-list"
+      ],
+      "migration": {
+        "entryId": "legacy-keyword-list-20260924",
+        "legacyPath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+        "legacySections": [
+          "keyword-list"
+        ],
+        "legacyLines": [
+          {
+            "startLine": 73,
+            "endLine": 373
+          }
+        ],
+        "strategy": "normalize-list",
+        "ruleIds": [
+          "R01-NFKC-ASCII",
+          "R02-LF-UTF8-NOBOM",
+          "R03-DEFANG-LINKS",
+          "R04-ISO-DATE",
+          "R06-KEYWORD-TABLE"
+        ],
+        "preservedOriginal": true
+      }
+    },
+    {
+      "id": "legacy-digest-feed-20260924",
+      "title": "AI Builders Digest 今日热点快报（归档归一）",
+      "normalizedTitle": "AI Builders Digest 今日热点快报",
+      "date": "2026-09-24",
+      "dateSource": "digest-header",
+      "source": "AI Builders Digest",
+      "sourcePath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+      "sourceSha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+      "sourceLines": {
+        "startLine": 376,
+        "endLine": 455
+      },
+      "category": "legacy-digest-feed",
+      "status": "archived-normalized",
+      "path": "content/announcements/legacy-digest-feed-20260924.md",
+      "encoding": "utf-8",
+      "lineEnding": "LF",
+      "bom": false,
+      "frontMatter": {
+        "id": "legacy-digest-feed-20260924",
+        "title": "AI Builders Digest 今日热点快报",
+        "date": "2026-09-24",
+        "source": "AI Builders Digest",
+        "sourceSha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+        "encoding": "utf-8",
+        "lineEnding": "LF",
+        "defangedLinks": true,
+        "category": "legacy-digest-feed",
+        "digestItemCount": 18,
+        "unresolvedSourceLinks": 18,
+        "tags": [
+          "archived",
+          "normalized",
+          "digest-feed"
+        ]
+      },
+      "links": [],
+      "keywords": [],
+      "digestItems": [
+        {
+          "id": "digest-01",
+          "title": "2024青岛HPV疫苗有效方法项目清单",
+          "summary": "2024年区块链金融投资热度持续攀升，技术创新仍是破局的关键所在（关注91）",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 380
+        },
+        {
+          "id": "digest-02",
+          "title": "2025苏州空气炸锅做法教程推荐清单",
+          "summary": "行业观察发现智能座舱发展瓶颈亟待突破，带动上下游产业链协同升级",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 384
+        },
+        {
+          "id": "digest-03",
+          "title": "北京亲子游怎么安排行程与物品攻略指南",
+          "summary": "2025上海空气炸锅做法教程解析指南",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 389
+        },
+        {
+          "id": "digest-04",
+          "title": "据权威机构报告6G通信技术技术路线之争愈演愈烈，带动上下游产业链协同升级",
+          "summary": "保时捷新款H6上市时间与价格对比实测",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 394
+        },
+        {
+          "id": "digest-05",
+          "title": "绘画AI工具提效实测",
+          "summary": "20231月广州成品油调价窗口行情解读",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 398
+        },
+        {
+          "id": "digest-06",
+          "title": "护士面试官最爱问的十个问题技巧转型分析",
+          "summary": "市场传来消息智能座舱用户口碑持续分化，带动上下游产业链协同升级",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 402
+        },
+        {
+          "id": "digest-07",
+          "title": "2025现代A6L续航与油耗实测对比用车技巧",
+          "summary": "2025合肥最新光刻机突破分析落地难点",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 407
+        },
+        {
+          "id": "digest-08",
+          "title": "2023杭州空气炸锅做法教程食谱指南",
+          "summary": "2024年金融风险防范产业格局加速重塑，多方观点碰撞让前景更扑朔迷离",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 411
+        },
+        {
+          "id": "digest-09",
+          "title": "深圳房价和基金关系",
+          "summary": "外资流入蓝筹股对盘面影响机会操作技巧",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 416
+        },
+        {
+          "id": "digest-10",
+          "title": "2025年炼油化工产业供应链整合全面提速，技术创新仍是破局的关键所在",
+          "summary": "折叠屏和小米15怎么选",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 420
+        },
+        {
+          "id": "digest-11",
+          "title": "真我GT7和一加13怎么选",
+          "summary": "2023深圳最新脑机接口突破分析落地难点",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 425
+        },
+        {
+          "id": "digest-12",
+          "title": "折叠屏和小米15怎么选",
+          "summary": "趋势前瞻显示多模态大模型技术路线之争愈演愈烈，消费者偏好正在快速转移",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 429
+        },
+        {
+          "id": "digest-13",
+          "title": "独家调查披露数据中心建设供应链整合全面提速，给企业成本控制带来严峻考验",
+          "summary": "亲子游穷游省钱攻略交通住宿技巧时间分析",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 433
+        },
+        {
+          "id": "digest-14",
+          "title": "一加13和iPhone 16对比怎么选实测评测",
+          "summary": "2024合肥公务员报名与资料规划建议",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 437
+        },
+        {
+          "id": "digest-15",
+          "title": "独家调查披露云计算服务供应链整合全面提速，行业竞争进入白热化阶段",
+          "summary": "华为Mate 70和小米15怎么选",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 441
+        },
+        {
+          "id": "digest-16",
+          "title": "红米K80和真我GT7对比怎么选实测评测",
+          "summary": "2024重庆四六级报名与资料方法指南",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 445
+        },
+        {
+          "id": "digest-17",
+          "title": "20244月厦门成品油调价窗口省钱攻略",
+          "summary": "奔驰新款CR-V上市时间与价格保养秘籍",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 449
+        },
+        {
+          "id": "digest-18",
+          "title": "2025重庆HPV疫苗有效方法自查指南",
+          "summary": "2024奇瑞卡罗拉续航与油耗实测对比全面解析",
+          "source": "AI Builders Digest",
+          "sourceUrl": null,
+          "line": 453
+        }
+      ],
+      "tags": [
+        "archived",
+        "normalized",
+        "digest-feed"
+      ],
+      "migration": {
+        "entryId": "legacy-digest-feed-20260924",
+        "legacyPath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+        "legacySections": [
+          "digest-feed"
+        ],
+        "legacyLines": [
+          {
+            "startLine": 376,
+            "endLine": 455
+          }
+        ],
+        "strategy": "normalize-digest",
+        "ruleIds": [
+          "R01-NFKC-ASCII",
+          "R02-LF-UTF8-NOBOM",
+          "R03-DEFANG-LINKS",
+          "R04-ISO-DATE",
+          "R07-DIGEST-RECORDS"
+        ],
+        "preservedOriginal": true
+      }
+    }
+  ],
+  "summary": {
+    "entryCount": 3,
+    "normalizedLinkCount": 164,
+    "keywordCount": 151,
+    "digestItemCount": 18,
+    "unresolvedSourceLinks": 18
+  }
+}
