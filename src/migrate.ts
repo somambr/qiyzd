@@ -224,3 +224,56 @@ export function generateArtifacts(options?: {
   }
   return { files, index, migrationMap };
 }
+
+export function writeArtifacts(artifacts: GeneratedArtifacts, root = process.cwd()): string[] {
+  const written: string[] = [];
+  for (const file of artifacts.files) {
+    const target = resolve(root, file.path);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, file.content, { encoding: 'utf8', flag: 'w' });
+    written.push(toPosixPath(file.path));
+  }
+  return written;
+}
+
+export function verifyArtifacts(artifacts: GeneratedArtifacts, root = process.cwd()): string[] {
+  const errors: string[] = [];
+  for (const file of artifacts.files) {
+    const target = resolve(root, file.path);
+    let actual: string;
+    try {
+      actual = readFileSync(target, 'utf8');
+    } catch (error) {
+      errors.push(`${file.path}: missing (${error instanceof Error ? error.message : String(error)})`);
+      continue;
+    }
+    if (actual !== file.content) {
+      errors.push(`${file.path}: content differs from generated output`);
+    }
+    if (actual.includes('\r') || actual.charCodeAt(0) === 0xfeff) {
+      errors.push(`${file.path}: encoding violation (CR or BOM)`);
+    }
+  }
+  return errors;
+}
+
+const isDirectRun =
+  process.argv[1] !== undefined &&
+  /migrate\.(ts|mjs|js)$/.test(process.argv[1].replace(/\\/g, '/'));
+
+if (isDirectRun) {
+  const checkOnly = process.argv.includes('--check');
+  const artifacts = generateArtifacts();
+  if (checkOnly) {
+    const errors = verifyArtifacts(artifacts);
+    if (errors.length) {
+      process.stderr.write(`Artifact verification failed:\n${errors.join('\n')}\n`);
+      process.exitCode = 1;
+    } else {
+      process.stdout.write(`Verified ${artifacts.files.length} derived artifacts.\n`);
+    }
+  } else {
+    const written = writeArtifacts(artifacts);
+    process.stdout.write(`Generated ${written.length} derived artifacts:\n${written.join('\n')}\n`);
+  }
+}
