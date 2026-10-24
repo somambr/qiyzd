@@ -235,3 +235,106 @@ export function normalizeDate(raw: string): string {
   }
   return date;
 }
+
+export function defangHost(raw: string): string {
+  const ascii = normalizeFullwidth(raw).toLowerCase().trim();
+  const withoutScheme = ascii.replace(/^https?:\/\//, '');
+  const host = withoutScheme.split(/[/?#]/, 1)[0].replace(/^www\./, '').replace(/[.:]+$/, '');
+  if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(host)) {
+    throw new ContentMigrationError(`Unable to defang host: ${raw}`);
+  }
+  return host.replace('.', '[.]');
+}
+
+export function defangUrl(raw: string): string {
+  const ascii = normalizeFullwidth(raw).toLowerCase().trim();
+  const withoutScheme = ascii.replace(/^https?:\/\//, '');
+  const slash = withoutScheme.search(/[/?#]/);
+  if (slash === -1) return defangHost(withoutScheme);
+  return `${defangHost(withoutScheme.slice(0, slash))}${withoutScheme.slice(slash)}`;
+}
+
+export function normalizeTitle(raw: string): string {
+  const ascii = normalizeFullwidth(raw).normalize('NFC');
+  const withoutLinks = ascii
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/\b(?:WWW\.)?[A-Z0-9-]+\.[A-Z]{2,}(?:\.[A-Z]{2,})?\b/gi, ' ')
+    .replace(/[０-９Ａ-Ｚａ-ｚ．]{4,}/g, ' ')
+    .replace(/点击进入注册即可|点击注册即可|点击进入注册|点击开户|点击注册/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/[\s:：\-—·|]+$/g, '')
+    .trim();
+  if (!withoutLinks) {
+    throw new ContentMigrationError('Title normalization produced an empty string');
+  }
+  return withoutLinks;
+}
+
+function normalizeSource(raw: string): string {
+  return normalizeFullwidth(raw).normalize('NFC').replace(/\s+/g, ' ').trim();
+}
+
+function extractKeywordItems(text: string): KeywordItem[] {
+  const items: KeywordItem[] = [];
+  const keywordRe = /^(.+?)\s*✅网[：:]\s*([０-９Ａ-Ｚａ-ｚ．]+)/;
+  text.split(/\r\n|\n|\r/).forEach((line, index) => {
+    const match = line.match(keywordRe);
+    if (!match) return;
+    const keyword = match[1].trim();
+    const domain = normalizeFullwidth(match[2]).toUpperCase().trim();
+    items.push({
+      keyword,
+      domain,
+      defanged: defangHost(domain),
+      line: index + 1,
+    });
+  });
+  return items;
+}
+
+function extractDigestItems(text: string): DigestItem[] {
+  const lines = text.split(/\r\n|\n|\r/);
+  const items: DigestItem[] = [];
+  const sourceLinkRe = /原文链接[：:]\s*(\S+)?/;
+  for (let i = 0; i < lines.length; i += 1) {
+    const titleMatch = lines[i].match(/^原标题[：:]\s*(.+?)\s*$/);
+    if (!titleMatch) continue;
+    const summaryMatch = lines[i + 1]?.match(/^简介[：:]\s*(.+?)\s*$/);
+    const linkLine = lines[i + 2] ?? '';
+    const linkMatch = linkLine.match(sourceLinkRe);
+    const url = linkMatch?.[1]?.trim() ?? '';
+    items.push({
+      id: `digest-${String(items.length + 1).padStart(2, '0')}`,
+      title: titleMatch[1].trim(),
+      summary: summaryMatch?.[1]?.trim() ?? '',
+      source: 'AI Builders Digest',
+      sourceUrl: url ? defangUrl(url) : null,
+      line: i + 1,
+    });
+  }
+  return items;
+}
+
+function buildNormalizedLinks(links: NormalizedLink[]): NormalizedLink[] {
+  return links.map((link) => ({
+    raw: link.raw,
+    normalized: defangUrl(link.normalized),
+    kind: link.kind,
+    line: link.line,
+    defanged: true,
+  }));
+}
+
+export interface MigrationOptions {
+  archivePath: string;
+  baselinePath?: string;
+  generatedAt: string;
+}
+
+export interface MigrationResult {
+  index: ContentIndex;
+  migrationMap: MigrationMap;
+  entries: ContentEntry[];
+  archiveReference: ContentArchiveReference;
+}
+
