@@ -36,3 +36,19 @@ test('schema file is valid JSON Schema with both document definitions', () => {
   assert.ok(schema.$defs?.contentIndex);
   assert.ok(schema.$defs?.migrationMap);
 });
+
+test('validator rejects malformed documents with precise errors', () => {
+  const { index, migrationMap } = migrate();
+  assert.equal(validateContentDocument(index).valid, true);
+  assert.equal(validateContentDocument(migrationMap).valid, true);
+
+  const badIndex = structuredClone(index);
+  badIndex.entries[0].date = '2026/09/24';
+  badIndex.entries[0].lineEnding = 'CRLF';
+  (badIndex.entries[0] as unknown as Record<string, unknown>).unexpected = true;
+  const result = validateContentDocument(badIndex);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((e) => e.includes('entries[0].date')));
+  assert.ok(result.errors.some((e) => e.includes('entries[0].lineEnding')));
+  assert.ok(result.errors.some((e) => e.includes('unexpected property')));
+});
