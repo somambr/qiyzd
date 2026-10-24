@@ -338,3 +338,248 @@ export interface MigrationResult {
   archiveReference: ContentArchiveReference;
 }
 
+export function migrateLegacyDocument(options: MigrationOptions): MigrationResult {
+  const baselinePath = options.baselinePath ?? resolve('config/baseline.json');
+  let baseline: BaselineConfig;
+  try {
+    baseline = JSON.parse(readFileSync(baselinePath, 'utf8')) as BaselineConfig;
+  } catch (error) {
+    throw new ContentMigrationError(
+      `Unable to read baseline config: ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+  const archivePath = resolve(options.archivePath);
+  const bytes = readFileSync(archivePath);
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  if (sha256 !== baseline.preservation.sha256 || bytes.length !== baseline.preservation.bytes) {
+    throw new ContentMigrationError(
+      'Archived legacy file does not match baseline checksum/byte length; migration aborted',
+    );
+  }
+  const encoding = analyzeEncoding(bytes);
+  if (!encoding.validUtf8 || encoding.hasBom || encoding.hasNullBytes || encoding.lineEnding !== 'CRLF') {
+    throw new ContentMigrationError('Archived legacy file encoding does not match baseline expectations');
+  }
+  const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  const metadata = extractMetadata(text);
+  const keywords = extractKeywordItems(text);
+  const digestItems = extractDigestItems(text);
+  const normalizedLinks = buildNormalizedLinks(extractLinks(text));
+  const date = metadata.updateTime
+    ? normalizeDate(metadata.updateTime)
+    : normalizeDate(metadata.digestHeader ?? baseline.metadata.filenameTitle);
+  const filenameTitle = normalizeSource(baseline.metadata.filenameTitle);
+  const title = normalizeTitle(metadata.title ?? filenameTitle);
+  const sourcePath = toPosixPath(options.archivePath);
+
+  const archiveReference: ContentArchiveReference = {
+    path: toPosixPath(baseline.preservation.archivedPath),
+    sha256,
+    bytes: bytes.length,
+    characters: encoding.validUtf8 ? text.length : baseline.preservation.characters,
+    lines: baseline.preservation.lines,
+    encoding: 'utf-8',
+    lineEnding: 'CRLF',
+    bom: false,
+    baselineSchemaVersion: baseline.schemaVersion,
+  };
+
+  const sharedRules = ['R01-NFKC-ASCII', 'R02-LF-UTF8-NOBOM', 'R03-DEFANG-LINKS', 'R04-ISO-DATE'];
+  const entries: ContentEntry[] = [
+    {
+      id: 'legacy-announcement-20260924',
+      title: metadata.title ?? filenameTitle,
+      normalizedTitle: title,
+      date,
+      dateSource: 'document-update-time',
+      source: filenameTitle,
+      sourcePath,
+      sourceSha256: sha256,
+      sourceLines: { startLine: 1, endLine: 72 },
+      category: 'legacy-announcement',
+      status: 'archived-normalized',
+      path: 'content/announcements/legacy-announcement-20260924.md',
+      encoding: 'utf-8',
+      lineEnding: 'LF',
+      bom: false,
+      frontMatter: {
+        id: 'legacy-announcement-20260924',
+        title,
+        date,
+        source: filenameTitle,
+        sourceSha256: sha256,
+        encoding: 'utf-8',
+        lineEnding: 'LF',
+        defangedLinks: true,
+        category: 'legacy-announcement',
+        tags: ['archived', 'normalized', 'gambling-promotion'],
+      },
+      links: normalizedLinks.filter((link) => link.line <= 72),
+      keywords: [],
+      digestItems: [],
+      tags: ['archived', 'normalized', 'gambling-promotion'],
+      migration: {
+        entryId: 'legacy-announcement-20260924',
+        legacyPath: archiveReference.path,
+        legacySections: ['promotional-banner', 'narrative-and-links'],
+        legacyLines: [{ startLine: 1, endLine: 72 }],
+        strategy: 'extract-and-defang',
+        ruleIds: [...sharedRules, 'R05-HTML-HEADING'],
+        preservedOriginal: true,
+      },
+    },
+    {
+      id: 'legacy-keyword-list-20260924',
+      title: '关键词推广清单（归档归一）',
+      normalizedTitle: '关键词推广清单',
+      date,
+      dateSource: 'document-update-time',
+      source: filenameTitle,
+      sourcePath,
+      sourceSha256: sha256,
+      sourceLines: { startLine: 73, endLine: 373 },
+      category: 'legacy-keyword-list',
+      status: 'archived-normalized',
+      path: 'content/announcements/legacy-keyword-list-20260924.md',
+      encoding: 'utf-8',
+      lineEnding: 'LF',
+      bom: false,
+      frontMatter: {
+        id: 'legacy-keyword-list-20260924',
+        title: '关键词推广清单',
+        date,
+        source: filenameTitle,
+        sourceSha256: sha256,
+        encoding: 'utf-8',
+        lineEnding: 'LF',
+        defangedLinks: true,
+        category: 'legacy-keyword-list',
+        keywordCount: keywords.length,
+        tags: ['archived', 'normalized', 'keyword-list'],
+      },
+      links: normalizedLinks.filter((link) => link.line >= 73 && link.line <= 373),
+      keywords,
+      digestItems: [],
+      tags: ['archived', 'normalized', 'keyword-list'],
+      migration: {
+        entryId: 'legacy-keyword-list-20260924',
+        legacyPath: archiveReference.path,
+        legacySections: ['keyword-list'],
+        legacyLines: [{ startLine: 73, endLine: 373 }],
+        strategy: 'normalize-list',
+        ruleIds: [...sharedRules, 'R06-KEYWORD-TABLE'],
+        preservedOriginal: true,
+      },
+    },
+    {
+      id: 'legacy-digest-feed-20260924',
+      title: 'AI Builders Digest 今日热点快报（归档归一）',
+      normalizedTitle: 'AI Builders Digest 今日热点快报',
+      date,
+      dateSource: 'digest-header',
+      source: 'AI Builders Digest',
+      sourcePath,
+      sourceSha256: sha256,
+      sourceLines: { startLine: 376, endLine: 455 },
+      category: 'legacy-digest-feed',
+      status: 'archived-normalized',
+      path: 'content/announcements/legacy-digest-feed-20260924.md',
+      encoding: 'utf-8',
+      lineEnding: 'LF',
+      bom: false,
+      frontMatter: {
+        id: 'legacy-digest-feed-20260924',
+        title: 'AI Builders Digest 今日热点快报',
+        date,
+        source: 'AI Builders Digest',
+        sourceSha256: sha256,
+        encoding: 'utf-8',
+        lineEnding: 'LF',
+        defangedLinks: true,
+        category: 'legacy-digest-feed',
+        digestItemCount: digestItems.length,
+        unresolvedSourceLinks: digestItems.filter((item) => item.sourceUrl === null).length,
+        tags: ['archived', 'normalized', 'digest-feed'],
+      },
+      links: normalizedLinks.filter((link) => link.line >= 376),
+      keywords: [],
+      digestItems,
+      tags: ['archived', 'normalized', 'digest-feed'],
+      migration: {
+        entryId: 'legacy-digest-feed-20260924',
+        legacyPath: archiveReference.path,
+        legacySections: ['digest-feed'],
+        legacyLines: [{ startLine: 376, endLine: 455 }],
+        strategy: 'normalize-digest',
+        ruleIds: [...sharedRules, 'R07-DIGEST-RECORDS'],
+        preservedOriginal: true,
+      },
+    },
+  ];
+
+  const index: ContentIndex = {
+    documentType: 'content-index',
+    schemaVersion: 2,
+    generatedAt: options.generatedAt,
+    encoding: 'utf-8',
+    lineEnding: 'LF',
+    bom: false,
+    sourceArchive: archiveReference,
+    entries,
+    summary: {
+      entryCount: entries.length,
+      normalizedLinkCount: entries.reduce((sum, entry) => sum + entry.links.length, 0),
+      keywordCount: keywords.length,
+      digestItemCount: digestItems.length,
+      unresolvedSourceLinks: digestItems.filter((item) => item.sourceUrl === null).length,
+    },
+  };
+
+  const migrationMap: MigrationMap = {
+    documentType: 'migration-map',
+    schemaVersion: 2,
+    generatedAt: options.generatedAt,
+    sourceArchive: archiveReference,
+    transformations: [
+      { id: 'R01-NFKC-ASCII', description: 'Normalize fullwidth alphanumerics and fullwidth dot to ASCII/NFKC.' },
+      { id: 'R02-LF-UTF8-NOBOM', description: 'Emit derived artifacts as UTF-8 without BOM using LF line endings.' },
+      { id: 'R03-DEFANG-LINKS', description: 'Convert domains and URLs into non-clickable defanged host tokens.' },
+      { id: 'R04-ISO-DATE', description: 'Normalize document timestamps to YYYY-MM-DD and validate the calendar date.' },
+      { id: 'R05-HTML-HEADING', description: 'Unwrap nested <strong><h1> heading into a plain title string.' },
+      { id: 'R06-KEYWORD-TABLE', description: 'Split keyword-list lines into keyword, domain, defanged host and source line.' },
+      { id: 'R07-DIGEST-RECORDS', description: 'Group 原标题/简介/原文链接 triplets into structured digest entries.' },
+    ],
+    fieldMappings: [
+      { target: 'title', source: '<h1> heading inside <strong>', rule: 'R05-HTML-HEADING' },
+      { target: 'normalizedTitle', source: 'title', rule: 'R01-NFKC-ASCII + strip promotional domain and CTA' },
+      { target: 'date', source: '更新时间 / AI Builders Digest header', rule: 'R04-ISO-DATE' },
+      { target: 'source', source: 'baseline.metadata.filenameTitle or digest header', rule: 'NFC whitespace collapse' },
+      { target: 'sourceSha256', source: 'archive/legacy byte-exact file', rule: 'SHA-256 verification against baseline' },
+      { target: 'links[].normalized', source: 'fullwidth/ascii/http/markdown links', rule: 'R01-NFKC-ASCII + R03-DEFANG-LINKS' },
+      { target: 'keywords[]', source: '✅网： lines 73-373', rule: 'R06-KEYWORD-TABLE' },
+      { target: 'digestItems[]', source: '原标题/简介/原文链接 lines 376-455', rule: 'R07-DIGEST-RECORDS' },
+    ],
+    mappings: entries.map((entry) => entry.migration),
+    sectionMappings: [
+      { name: 'promotional-banner', startLine: 1, endLine: 1, targetId: 'legacy-announcement-20260924' },
+      { name: 'narrative-and-links', startLine: 2, endLine: 72, targetId: 'legacy-announcement-20260924' },
+      { name: 'keyword-list', startLine: 73, endLine: 373, targetId: 'legacy-keyword-list-20260924' },
+      { name: 'digest-feed', startLine: 376, endLine: 455, targetId: 'legacy-digest-feed-20260924' },
+    ],
+    verification: {
+      archiveUnmodified: true,
+      sha256MatchesBaseline: true,
+      derivedArtifactsOnly: true,
+    },
+  };
+
+  const schema = loadContentSchema();
+  for (const doc of [index, migrationMap]) {
+    const result = validateContentDocument(doc, schema);
+    if (!result.valid) {
+      throw new ContentSchemaError(`Generated ${doc.documentType} is invalid:\n${result.errors.join('\n')}`);
+    }
+  }
+
+  return { index, migrationMap, entries, archiveReference };
+}
