@@ -162,3 +162,65 @@ function renderDigestBody(entry: ContentEntry): string {
   ].join('\n');
 }
 
+export function renderEntryMarkdown(entry: ContentEntry, sourceText: string): string {
+  const body =
+    entry.category === 'legacy-announcement'
+      ? renderAnnouncementBody(entry, sourceText)
+      : entry.category === 'legacy-keyword-list'
+        ? renderKeywordBody(entry)
+        : renderDigestBody(entry);
+  return `${renderFrontMatter(entry)}\n${body}`;
+}
+
+export interface GeneratedFile {
+  path: string;
+  content: string;
+  sha256: string;
+}
+
+export interface GeneratedArtifacts {
+  files: GeneratedFile[];
+  index: ContentIndex;
+  migrationMap: MigrationMap;
+}
+
+export function generateArtifacts(options?: {
+  archivePath?: string;
+  generatedAt?: string;
+}): GeneratedArtifacts {
+  const archivePath = options?.archivePath ?? LEGACY_ARCHIVE;
+  const generatedAt = options?.generatedAt ?? GENERATED_AT;
+  const { index, migrationMap, entries } = migrateLegacyDocument({
+    archivePath,
+    generatedAt,
+  });
+  const sourceText = readFileSync(resolve(archivePath), 'utf8');
+  const files: GeneratedFile[] = entries.map((entry) => {
+    const content = renderEntryMarkdown(entry, sourceText);
+    if (content.includes('\r')) {
+      throw new ContentMigrationError(`Generated ${entry.path} contains CR characters`);
+    }
+    return {
+      path: toPosixPath(entry.path),
+      content,
+      sha256: createHash('sha256').update(content, 'utf8').digest('hex'),
+    };
+  });
+  files.push({
+    path: 'content/index.json',
+    content: JSON.stringify(index, null, 2) + '\n',
+    sha256: createHash('sha256').update(JSON.stringify(index, null, 2) + '\n', 'utf8').digest('hex'),
+  });
+  files.push({
+    path: 'content/migration-map.json',
+    content: JSON.stringify(migrationMap, null, 2) + '\n',
+    sha256: createHash('sha256').update(JSON.stringify(migrationMap, null, 2) + '\n', 'utf8').digest('hex'),
+  });
+  for (const jsonFile of files.slice(-2)) {
+    const parsed = parseContentDocument(jsonFile.content);
+    if (parsed.documentType !== (jsonFile.path === 'content/index.json' ? 'content-index' : 'migration-map')) {
+      throw new ContentMigrationError(`Document type mismatch in ${jsonFile.path}`);
+    }
+  }
+  return { files, index, migrationMap };
+}
