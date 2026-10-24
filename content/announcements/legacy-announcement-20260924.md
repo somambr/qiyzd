@@ -85,3 +85,12 @@ tags: ["archived", "normalized", "gambling-promotion"]
 
 免费技巧，2期必中，点击注册：[98ry[.]cc]
 
+## 去活化域名索引
+
+| 去活化域名 | 原始行号 |
+| --- | ---: |
+| `66ry[.]vip` | 1 |
+| `98ry[.]vip` | 1 |
+| `98ry[.]cc` | 1 |
+| `66jx[.]cc` | 3 |
+| `gips0[.]baidu.com/it/u=2037376619,304691256&fm=3066` | 20 |
