@@ -110,3 +110,55 @@ function renderAnnouncementBody(entry: ContentEntry, sourceText: string): string
   ].join('\n');
 }
 
+function renderKeywordBody(entry: ContentEntry): string {
+  const seen = new Set<string>();
+  const rows = entry.keywords.filter((item) => {
+    const key = `${item.keyword}|${item.domain}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return [
+    `# ${entry.normalizedTitle}`,
+    '',
+    `- 日期：${entry.date}`,
+    `- 来源：${entry.source}`,
+    `- 分类：${entry.category}`,
+    `- 去重后条目：${rows.length}`,
+    `- 归档校验：\`${entry.sourceSha256}\``,
+    '',
+    '> 遗留推广关键词清单的归一化归档；域名已去活化，仅用于内容审计。',
+    '',
+    '| 关键词 | 归一化域名 | 去活化域名 | 原始行号 |',
+    '| --- | --- | --- | ---: |',
+    ...rows.map(
+      (item) =>
+        `| ${escapeTableCell(item.keyword)} | ${escapeTableCell(item.domain)} | \`${escapeTableCell(item.defanged)}\` | ${item.line} |`,
+    ),
+    '',
+  ].join('\n');
+}
+
+function renderDigestBody(entry: ContentEntry): string {
+  return [
+    `# ${entry.normalizedTitle}`,
+    '',
+    `- 日期：${entry.date}`,
+    `- 来源：${entry.source}`,
+    `- 分类：${entry.category}`,
+    `- 快报条目：${entry.digestItems.length}`,
+    `- 未提供原文链接：${entry.digestItems.filter((item) => item.sourceUrl === null).length}`,
+    `- 归档校验：\`${entry.sourceSha256}\``,
+    '',
+    '> 遗留快报模块的归一化归档；所有原文链接缺失项显式标记为 \`null\`，不做猜测补全。',
+    '',
+    '| ID | 原标题 | 简介 | 原文链接 | 原始行号 |',
+    '| --- | --- | --- | --- | ---: |',
+    ...entry.digestItems.map(
+      (item) =>
+        `| ${item.id} | ${escapeTableCell(item.title)} | ${escapeTableCell(item.summary)} | ${item.sourceUrl ?? 'null'} | ${item.line} |`,
+    ),
+    '',
+  ].join('\n');
+}
+
