@@ -1,3 +1,11 @@
+/**
+ * Content migration facade and orchestration.
+ *
+ * Loading, parsing, validation and rendering implementations live under
+ * `src/core/`; this module coordinates them into derived content artifacts
+ * while keeping the byte-exact legacy archive untouched.
+ */
+
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
