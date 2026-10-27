@@ -1,5 +1,19 @@
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+/**
+ * Legacy analysis facade backed by `src/core/parser/`.
+ * Retains the historical analyzer contract while sharing the core parsing logic.
+ */
+
+import { loadBytes } from './core/loader/index.ts';
+import { DocumentAnalysisError } from './core/errors/index.ts';
+import {
+  analyzeEncoding,
+  buildInventory,
+  countDomainOccurrences,
+  detectSections,
+  extractLinks,
+  extractMetadata,
+  splitLines,
+} from './core/parser/index.ts';
 import type {
   AnalysisReport,
   EncodingInfo,
