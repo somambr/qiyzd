@@ -7,9 +7,34 @@
  */
 
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { analyzeEncoding, extractLinks, extractMetadata, normalizeFullwidth } from './analyzer.ts';
+import { DEFAULT_ARCHIVE_PATH, DEFAULT_BASELINE_PATH } from './core/constants.ts';
+import {
+  ContentMigrationError,
+  ContentSchemaError,
+  describeError,
+  LoaderError,
+  QiyzdError,
+} from './core/errors/index.ts';
+import {
+  loadBaseline,
+  loadBytes,
+  loadContentSchema,
+  toPosixPath,
+  type JsonSchemaRoot,
+} from './core/loader/index.ts';
+import {
+  analyzeEncoding,
+  defangHost,
+  defangUrl,
+  extractLinks,
+  extractMetadata,
+  normalizeDate,
+  normalizeFullwidth,
+  normalizeSource,
+  normalizeTitle,
+  splitLines,
+} from './core/parser/index.ts';
+import { assertValidContentDocument, validateContentDocument } from './core/validator/index.ts';
 import type {
   BaselineConfig,
   ContentArchiveReference,
