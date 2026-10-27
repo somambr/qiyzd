@@ -16,11 +16,9 @@ import {
 } from './core/parser/index.ts';
 import type {
   AnalysisReport,
-  EncodingInfo,
   FileInventory,
   Issue,
   IssueSeverity,
-  LinkKind,
   LinkReference,
   Metadata,
   SectionRange,
