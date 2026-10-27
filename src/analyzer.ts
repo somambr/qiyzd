@@ -43,7 +43,7 @@ function collectIssues(
   metadata: Metadata,
 ): Issue[] {
   const issues: Issue[] = [];
-  const lines = text.split(/\r\n|\n|\r/);
+  const lines = splitLines(text);
   const add = (code: string, severity: IssueSeverity, message: string, examples: string[], count?: number) => {
     issues.push({
       code,
@@ -116,5 +116,5 @@ export function analyzeDocument(path: string, bytes: Uint8Array): AnalysisReport
 }
 
 export function analyzeFile(path: string): AnalysisReport {
-  return analyzeDocument(path, readFileSync(path));
+  return analyzeDocument(path, loadBytes(path).bytes);
 }
