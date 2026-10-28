@@ -87,10 +87,7 @@ export function parseContentDocument(
       { cause: error, code: 'PARSE_FAILED' },
     );
   }
-  const result = validateContentDocument(parsed, schema);
-  if (!result.valid) {
-    throw new ContentSchemaError(`Content document failed schema validation:\n${result.errors.join('\n')}`);
-  }
+  assertValidContentDocument(parsed, schema);
   return parsed as ContentDocument;
 }
 
