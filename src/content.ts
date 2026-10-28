@@ -75,7 +75,7 @@ export {
 
 export function parseContentDocument(
   raw: string,
-  schema: SchemaRoot = loadContentSchema(),
+  schema: JsonSchemaRoot = loadContentSchema(),
 ): ContentDocument {
   let parsed: unknown;
   try {
