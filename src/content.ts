@@ -91,64 +91,6 @@ export function parseContentDocument(
   return parsed as ContentDocument;
 }
 
-export function toPosixPath(path: string): string {
-  return path.replace(/\\/g, '/').replace(/^\.\//, '');
-}
-
-export function normalizeDate(raw: string): string {
-  const match = raw.match(/(\d{4})-(\d{2})-(\d{2})/);
-  if (!match) {
-    throw new ContentMigrationError(`Unable to extract ISO date from: ${raw}`);
-  }
-  const date = `${match[1]}-${match[2]}-${match[3]}`;
-  const parsed = new Date(`${date}T00:00:00Z`);
-  if (
-    Number.isNaN(parsed.getTime()) ||
-    parsed.toISOString().slice(0, 10) !== date
-  ) {
-    throw new ContentMigrationError(`Invalid calendar date: ${date}`);
-  }
-  return date;
-}
-
-export function defangHost(raw: string): string {
-  const ascii = normalizeFullwidth(raw).toLowerCase().trim();
-  const withoutScheme = ascii.replace(/^https?:\/\//, '');
-  const host = withoutScheme.split(/[/?#]/, 1)[0].replace(/^www\./, '').replace(/[.:]+$/, '');
-  if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(host)) {
-    throw new ContentMigrationError(`Unable to defang host: ${raw}`);
-  }
-  return host.replace('.', '[.]');
-}
-
-export function defangUrl(raw: string): string {
-  const ascii = normalizeFullwidth(raw).toLowerCase().trim();
-  const withoutScheme = ascii.replace(/^https?:\/\//, '');
-  const slash = withoutScheme.search(/[/?#]/);
-  if (slash === -1) return defangHost(withoutScheme);
-  return `${defangHost(withoutScheme.slice(0, slash))}${withoutScheme.slice(slash)}`;
-}
-
-export function normalizeTitle(raw: string): string {
-  const ascii = normalizeFullwidth(raw).normalize('NFC');
-  const withoutLinks = ascii
-    .replace(/https?:\/\/\S+/gi, ' ')
-    .replace(/\b(?:WWW\.)?[A-Z0-9-]+\.[A-Z]{2,}(?:\.[A-Z]{2,})?\b/gi, ' ')
-    .replace(/[０-９Ａ-Ｚａ-ｚ．]{4,}/g, ' ')
-    .replace(/点击进入注册即可|点击注册即可|点击进入注册|点击开户|点击注册/g, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/[\s:：\-—·|]+$/g, '')
-    .trim();
-  if (!withoutLinks) {
-    throw new ContentMigrationError('Title normalization produced an empty string');
-  }
-  return withoutLinks;
-}
-
-function normalizeSource(raw: string): string {
-  return normalizeFullwidth(raw).normalize('NFC').replace(/\s+/g, ' ').trim();
-}
-
 function extractKeywordItems(text: string): KeywordItem[] {
   const items: KeywordItem[] = [];
   const keywordRe = /^(.+?)\s*✅网[：:]\s*([０-９Ａ-Ｚａ-ｚ．]+)/;
