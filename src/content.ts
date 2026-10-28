@@ -82,7 +82,9 @@ export function parseContentDocument(
     parsed = JSON.parse(raw);
   } catch (error) {
     throw new ContentSchemaError(
-      `Invalid content JSON: ${error instanceof Error ? error.message : String(error)}`,
+      `Invalid content JSON: ${describeError(error)}`,
+      [],
+      { cause: error, code: 'PARSE_FAILED' },
     );
   }
   const result = validateContentDocument(parsed, schema);
