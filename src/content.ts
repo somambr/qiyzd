@@ -94,7 +94,7 @@ export function parseContentDocument(
 function extractKeywordItems(text: string): KeywordItem[] {
   const items: KeywordItem[] = [];
   const keywordRe = /^(.+?)\s*✅网[：:]\s*([０-９Ａ-Ｚａ-ｚ．]+)/;
-  text.split(/\r\n|\n|\r/).forEach((line, index) => {
+  splitLines(text).forEach((line, index) => {
     const match = line.match(keywordRe);
     if (!match) return;
     const keyword = match[1].trim();
