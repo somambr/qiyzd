@@ -110,7 +110,7 @@ function extractKeywordItems(text: string): KeywordItem[] {
 }
 
 function extractDigestItems(text: string): DigestItem[] {
-  const lines = text.split(/\r\n|\n|\r/);
+  const lines = splitLines(text);
   const items: DigestItem[] = [];
   const sourceLinkRe = /原文链接[：:]\s*(\S+)?/;
   for (let i = 0; i < lines.length; i += 1) {
