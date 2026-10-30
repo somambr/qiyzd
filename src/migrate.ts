@@ -11,8 +11,14 @@ import { assertLfUtf8NoBom } from './core/validator/index.ts';
 import { migrateLegacyDocument, parseContentDocument } from './content.ts';
 import type { ContentEntry, ContentIndex, MigrationMap } from './types.ts';
 
-export const GENERATED_AT = '2026-10-28T00:00:00Z';
-export const LEGACY_ARCHIVE = 'archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md';
+export { GENERATED_AT } from './core/constants.ts';
+export {
+  renderEntryMarkdown,
+  renderFrontMatter,
+  formatTextReport,
+  renderReport,
+  type GeneratedFile,
+} from './core/renderer/index.ts';
 
 const SCHEMA_FIELD_ORDER = [
   'id',
