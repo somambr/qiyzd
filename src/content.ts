@@ -389,9 +389,11 @@ export function migrateLegacyDocument(options: MigrationOptions): MigrationResul
 
   const schema = loadContentSchema();
   for (const doc of [index, migrationMap]) {
-    const result = validateContentDocument(doc, schema);
-    if (!result.valid) {
-      throw new ContentSchemaError(`Generated ${doc.documentType} is invalid:\n${result.errors.join('\n')}`);
+    try {
+      assertValidContentDocument(doc, schema);
+    } catch (error) {
+      if (error instanceof QiyzdError) throw error;
+      throw new ContentSchemaError(`Generated ${doc.documentType} is invalid: ${describeError(error)}`);
     }
   }
 
