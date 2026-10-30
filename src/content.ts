@@ -156,17 +156,10 @@ export interface MigrationResult {
 }
 
 export function migrateLegacyDocument(options: MigrationOptions): MigrationResult {
-  const baselinePath = options.baselinePath ?? resolve('config/baseline.json');
-  let baseline: BaselineConfig;
-  try {
-    baseline = JSON.parse(readFileSync(baselinePath, 'utf8')) as BaselineConfig;
-  } catch (error) {
-    throw new ContentMigrationError(
-      `Unable to read baseline config: ${error instanceof Error ? error.message : String(error)}`,
-    );
-  }
-  const archivePath = resolve(options.archivePath);
-  const bytes = readFileSync(archivePath);
+  const baselinePath = options.baselinePath ?? DEFAULT_BASELINE_PATH;
+  const baseline: BaselineConfig = loadBaseline(baselinePath);
+  const loaded = loadBytes(options.archivePath);
+  const bytes = loaded.bytes;
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   if (sha256 !== baseline.preservation.sha256 || bytes.length !== baseline.preservation.bytes) {
     throw new ContentMigrationError(
