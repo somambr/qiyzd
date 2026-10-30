@@ -1,14 +1,14 @@
-import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { mkdirSync } from 'node:fs';
-import { normalizeFullwidth } from './analyzer.ts';
-import {
-  ContentMigrationError,
-  migrateLegacyDocument,
-  parseContentDocument,
-  toPosixPath,
-} from './content.ts';
+/**
+ * Derived artifact generation and verification.
+ * Delegates loading/parsing/validation/rendering to `src/core/`.
+ */
+
+import { DEFAULT_ARCHIVE_PATH, DEFAULT_GENERATED_AT } from './core/constants.ts';
+import { ContentMigrationError, describeError, QiyzdError } from './core/errors/index.ts';
+import { loadBytes, toPosixPath } from './core/loader/index.ts';
+import { buildGeneratedFile, renderEntryMarkdown, renderJsonFile } from './core/renderer/index.ts';
+import { assertLfUtf8NoBom } from './core/validator/index.ts';
+import { migrateLegacyDocument, parseContentDocument } from './content.ts';
 import type { ContentEntry, ContentIndex, MigrationMap } from './types.ts';
 
 export const GENERATED_AT = '2026-10-28T00:00:00Z';
