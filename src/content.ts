@@ -164,6 +164,7 @@ export function migrateLegacyDocument(options: MigrationOptions): MigrationResul
   if (sha256 !== baseline.preservation.sha256 || bytes.length !== baseline.preservation.bytes) {
     throw new ContentMigrationError(
       'Archived legacy file does not match baseline checksum/byte length; migration aborted',
+      { code: 'CHECKSUM_MISMATCH', details: { path: loaded.path, sha256 } },
     );
   }
   const encoding = analyzeEncoding(bytes);
