@@ -169,7 +169,10 @@ export function migrateLegacyDocument(options: MigrationOptions): MigrationResul
   }
   const encoding = analyzeEncoding(bytes);
   if (!encoding.validUtf8 || encoding.hasBom || encoding.hasNullBytes || encoding.lineEnding !== 'CRLF') {
-    throw new ContentMigrationError('Archived legacy file encoding does not match baseline expectations');
+    throw new ContentMigrationError('Archived legacy file encoding does not match baseline expectations', {
+      code: 'INVALID_ENCODING',
+      details: { path: loaded.path },
+    });
   }
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   const metadata = extractMetadata(text);
