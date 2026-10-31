@@ -1,4 +1,7 @@
-import { existsSync, statSync } from 'node:fs';
+/**
+ * CLI entrypoint: argument parsing and command dispatch over core modules.
+ */
+
 import { resolve } from 'node:path';
 import { analyzeFile, DocumentAnalysisError } from './analyzer.ts';
 import type { AnalysisReport } from './types.ts';
