@@ -41,24 +41,8 @@ export function generateArtifacts(options?: {
   const sourceText = new TextDecoder('utf-8', { fatal: false }).decode(loadBytes(archivePath).bytes);
   const files: GeneratedFile[] = entries.map((entry: ContentEntry) => {
     const content = renderEntryMarkdown(entry, sourceText);
-    if (content.includes('\r')) {
-      throw new ContentMigrationError(`Generated ${entry.path} contains CR characters`);
-    }
-    return {
-      path: toPosixPath(entry.path),
-      content,
-      sha256: createHash('sha256').update(content, 'utf8').digest('hex'),
-    };
-  });
-  files.push({
-    path: 'content/index.json',
-    content: JSON.stringify(index, null, 2) + '\n',
-    sha256: createHash('sha256').update(JSON.stringify(index, null, 2) + '\n', 'utf8').digest('hex'),
-  });
-  files.push({
-    path: 'content/migration-map.json',
-    content: JSON.stringify(migrationMap, null, 2) + '\n',
-    sha256: createHash('sha256').update(JSON.stringify(migrationMap, null, 2) + '\n', 'utf8').digest('hex'),
+    assertLfUtf8NoBom(content, entry.path);
+    return buildGeneratedFile(toPosixPath(entry.path), content);
   });
   for (const jsonFile of files.slice(-2)) {
     const parsed = parseContentDocument(jsonFile.content);
