@@ -44,6 +44,8 @@ export function generateArtifacts(options?: {
     assertLfUtf8NoBom(content, entry.path);
     return buildGeneratedFile(toPosixPath(entry.path), content);
   });
+  files.push(renderJsonFile('content/index.json', index));
+  files.push(renderJsonFile('content/migration-map.json', migrationMap));
   for (const jsonFile of files.slice(-2)) {
     const parsed = parseContentDocument(jsonFile.content);
     if (parsed.documentType !== (jsonFile.path === 'content/index.json' ? 'content-index' : 'migration-map')) {
