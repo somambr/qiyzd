@@ -49,7 +49,10 @@ export function generateArtifacts(options?: {
   for (const jsonFile of files.slice(-2)) {
     const parsed = parseContentDocument(jsonFile.content);
     if (parsed.documentType !== (jsonFile.path === 'content/index.json' ? 'content-index' : 'migration-map')) {
-      throw new ContentMigrationError(`Document type mismatch in ${jsonFile.path}`);
+      throw new ContentMigrationError(`Document type mismatch in ${jsonFile.path}`, {
+        code: 'VALIDATION_FAILED',
+        details: { path: jsonFile.path },
+      });
     }
   }
   return { files, index, migrationMap };
