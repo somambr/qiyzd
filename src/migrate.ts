@@ -38,8 +38,8 @@ export function generateArtifacts(options?: {
     archivePath,
     generatedAt,
   });
-  const sourceText = readFileSync(resolve(archivePath), 'utf8');
-  const files: GeneratedFile[] = entries.map((entry) => {
+  const sourceText = new TextDecoder('utf-8', { fatal: false }).decode(loadBytes(archivePath).bytes);
+  const files: GeneratedFile[] = entries.map((entry: ContentEntry) => {
     const content = renderEntryMarkdown(entry, sourceText);
     if (content.includes('\r')) {
       throw new ContentMigrationError(`Generated ${entry.path} contains CR characters`);
