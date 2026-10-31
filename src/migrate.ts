@@ -32,8 +32,8 @@ export function generateArtifacts(options?: {
   archivePath?: string;
   generatedAt?: string;
 }): GeneratedArtifacts {
-  const archivePath = options?.archivePath ?? LEGACY_ARCHIVE;
-  const generatedAt = options?.generatedAt ?? GENERATED_AT;
+  const archivePath = options?.archivePath ?? DEFAULT_ARCHIVE_PATH;
+  const generatedAt = options?.generatedAt ?? DEFAULT_GENERATED_AT;
   const { index, migrationMap, entries } = migrateLegacyDocument({
     archivePath,
     generatedAt,
