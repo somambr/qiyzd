@@ -9,6 +9,9 @@ import { loadBytes } from './core/loader/index.ts';
 import { renderReport as coreRenderReport } from './core/renderer/index.ts';
 import type { AnalysisReport } from './types.ts';
 
+export { CliUsageError } from './core/errors/index.ts';
+export { formatTextReport, renderReport as coreRenderReport } from './core/renderer/index.ts';
+
 export interface CliOptions {
   input: string;
   format: 'json' | 'text';
