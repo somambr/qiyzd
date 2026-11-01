@@ -4,6 +4,9 @@
 
 import { resolve } from 'node:path';
 import { analyzeFile, DocumentAnalysisError } from './analyzer.ts';
+import { CliUsageError, describeError, QiyzdError } from './core/errors/index.ts';
+import { loadBytes } from './core/loader/index.ts';
+import { renderReport as coreRenderReport } from './core/renderer/index.ts';
 import type { AnalysisReport } from './types.ts';
 
 export interface CliOptions {
