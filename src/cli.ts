@@ -52,6 +52,8 @@ export function renderReport(report: AnalysisReport, options: CliOptions): strin
   return coreRenderReport(report, options.format);
 }
 
+export const USAGE = 'Usage: node src/cli.ts <file> [--json|--text] [--strict]\n';
+
 export function runCli(args: string[]): { code: number; stdout: string; stderr: string } {
   try {
     const options = parseArgs(args);
