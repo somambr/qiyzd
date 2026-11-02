@@ -71,12 +71,8 @@ export function runCli(args: string[]): { code: number; stdout: string; stderr: 
     return { code: 0, stdout, stderr: '' };
   } catch (error) {
     if (error instanceof CliUsageError) {
-      if (error.message === 'help') {
-        return {
-          code: 0,
-          stdout: 'Usage: node src/cli.ts <file> [--json|--text] [--strict]\n',
-          stderr: '',
-        };
+      if (error.code === 'CLI_HELP') {
+        return { code: 0, stdout: USAGE, stderr: '' };
       }
       return { code: 2, stdout: '', stderr: `${error.message}\n` };
     }
