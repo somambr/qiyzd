@@ -61,12 +61,8 @@ export function runCli(args: string[]): { code: number; stdout: string; stderr: 
       return { code: 0, stdout: USAGE, stderr: '' };
     }
     const path = resolve(options.input);
-    if (!existsSync(path)) {
-      return { code: 2, stdout: '', stderr: `Input file not found: ${path}\n` };
-    }
-    if (!statSync(path).isFile()) {
-      return { code: 2, stdout: '', stderr: `Input path is not a file: ${path}\n` };
-    }
+    // Validate file existence/size via the loader before running the analyzer.
+    loadBytes(path);
     const report = analyzeFile(path);
     const stdout = renderReport(report, options);
     if (options.strict && report.issues.some((i) => i.severity === 'error')) {
