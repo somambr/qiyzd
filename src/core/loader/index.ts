@@ -1,0 +1,129 @@
+/**
+ * Loading boundary: all filesystem reads and path resolution live here.
+ * This module has no dependency on the parser, validator or renderer.
+ */
+
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { isAbsolute, resolve } from 'node:path';
+import { DEFAULT_BASELINE_PATH, DEFAULT_SCHEMA_PATH, MAX_DOCUMENT_BYTES } from '../constants.ts';
+import { describeError, LoaderError, type ErrorOptions } from '../errors/index.ts';
+import type { BaselineConfig } from '../../types.ts';
+
+export interface JsonSchemaNode {
+  $ref?: string;
+  oneOf?: JsonSchemaNode[];
+  type?: string | string[];
+  const?: unknown;
+  enum?: unknown[];
+  pattern?: string;
+  minLength?: number;
+  minimum?: number;
+  minItems?: number;
+  required?: string[];
+  properties?: Record<string, JsonSchemaNode>;
+  additionalProperties?: boolean;
+  items?: JsonSchemaNode;
+}
+
+export interface JsonSchemaRoot extends JsonSchemaNode {
+  $schema?: string;
+  $id?: string;
+  $defs?: Record<string, JsonSchemaNode>;
+}
+
+export interface LoadedFile {
+  path: string;
+  bytes: Uint8Array;
+}
+
+export function toPosixPath(path: string): string {
+  return path.replace(/\\/g, '/').replace(/^\.\//, '');
+}
+
+export function resolveDocumentPath(path: string, root = process.cwd()): string {
+  if (!path || path.trim().length === 0) {
+    throw new LoaderError('IO_ERROR', 'Document path must not be empty');
+  }
+  return isAbsolute(path) ? path : resolve(root, path);
+}
+
+/** Read a regular file with an explicit size guard. */
+export function loadBytes(path: string, options: { root?: string; maxBytes?: number } = {}): LoadedFile {
+  const target = resolveDocumentPath(path, options.root);
+  const maxBytes = options.maxBytes ?? MAX_DOCUMENT_BYTES;
+  if (!existsSync(target)) {
+    throw new LoaderError('FILE_NOT_FOUND', `Input file not found: ${target}`, {
+      details: { path: target },
+    });
+  }
+  let stats;
+  try {
+    stats = statSync(target);
+  } catch (error) {
+    throw new LoaderError('IO_ERROR', `Unable to stat file: ${target}`, {
+      cause: error,
+      details: { path: target },
+    });
+  }
+  if (!stats.isFile()) {
+    throw new LoaderError('NOT_A_FILE', `Input path is not a file: ${target}`, {
+      details: { path: target },
+    });
+  }
+  if (stats.size > maxBytes) {
+    throw new LoaderError('FILE_TOO_LARGE', `Document exceeds maximum size of ${maxBytes} bytes`, {
+      details: { path: target, bytes: stats.size, maxBytes },
+    });
+  }
+  try {
+    return { path: target, bytes: readFileSync(target) };
+  } catch (error) {
+    throw new LoaderError('IO_ERROR', `Unable to read file: ${target}`, {
+      cause: error,
+      details: { path: target },
+    });
+  }
+}
+
+export function loadText(path: string, options: { root?: string; maxBytes?: number } = {}): string {
+  return new TextDecoder('utf-8', { fatal: false }).decode(loadBytes(path, options).bytes);
+}
+
+export function parseJson<T = unknown>(raw: string, code: ErrorOptions['cause'] extends never ? never : 'SCHEMA_LOAD_FAILED' | 'PARSE_FAILED', label: string): T {
+  try {
+    return JSON.parse(raw) as T;
+  } catch (error) {
+    const errCode = code === 'SCHEMA_LOAD_FAILED' ? 'SCHEMA_LOAD_FAILED' : 'PARSE_FAILED';
+    throw new LoaderError(errCode, `Invalid ${label} JSON: ${describeError(error)}`, {
+      cause: error,
+    });
+  }
+}
+
+export function loadJsonDocument<T = unknown>(
+  path: string,
+  label = 'document',
+  options: { root?: string; maxBytes?: number } = {},
+): T {
+  return parseJson<T>(loadText(path, options), 'PARSE_FAILED', label);
+}
+
+export function loadContentSchema(
+  path = DEFAULT_SCHEMA_PATH,
+  options: { root?: string } = {},
+): JsonSchemaRoot {
+  const loaded = loadJsonDocument<unknown>(path, 'content schema', options);
+  if (!loaded || typeof loaded !== 'object' || Array.isArray(loaded)) {
+    throw new LoaderError('SCHEMA_LOAD_FAILED', 'Content schema root must be an object', {
+      details: { path },
+    });
+  }
+  return loaded as JsonSchemaRoot;
+}
+
+export function loadBaseline(
+  path = DEFAULT_BASELINE_PATH,
+  options: { root?: string } = {},
+): BaselineConfig {
+  return loadJsonDocument<BaselineConfig>(path, 'baseline config', options);
+}
