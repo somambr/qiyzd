@@ -76,6 +76,9 @@ export function runCli(args: string[]): { code: number; stdout: string; stderr: 
       }
       return { code: 2, stdout: '', stderr: `${error.message}\n` };
     }
+    if (QiyzdError.is(error)) {
+      return { code: 1, stdout: '', stderr: `${error.message}\n` };
+    }
     if (error instanceof DocumentAnalysisError) {
       return { code: 1, stdout: '', stderr: `${error.message}\n` };
     }
