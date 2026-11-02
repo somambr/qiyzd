@@ -85,7 +85,7 @@ export function runCli(args: string[]): { code: number; stdout: string; stderr: 
     return {
       code: 1,
       stdout: '',
-      stderr: `Unexpected failure: ${error instanceof Error ? error.message : String(error)}\n`,
+      stderr: `Unexpected failure: ${describeError(error)}\n`,
     };
   }
 }
