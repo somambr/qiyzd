@@ -58,11 +58,7 @@ export function runCli(args: string[]): { code: number; stdout: string; stderr: 
   try {
     const options = parseArgs(args);
     if (options.input === '--help') {
-      return {
-        code: 0,
-        stdout: 'Usage: node src/cli.ts <file> [--json|--text] [--strict]\n',
-        stderr: '',
-      };
+      return { code: 0, stdout: USAGE, stderr: '' };
     }
     const path = resolve(options.input);
     if (!existsSync(path)) {
