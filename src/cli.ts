@@ -49,9 +49,7 @@ export function parseArgs(args: string[]): CliOptions {
 }
 
 export function renderReport(report: AnalysisReport, options: CliOptions): string {
-  return options.format === 'json'
-    ? JSON.stringify(report, null, 2) + '\n'
-    : formatTextReport(report);
+  return coreRenderReport(report, options.format);
 }
 
 export function runCli(args: string[]): { code: number; stdout: string; stderr: string } {
