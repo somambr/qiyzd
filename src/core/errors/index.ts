@@ -10,6 +10,8 @@ export type ErrorCode =
   | 'FILE_NOT_FOUND'
   | 'NOT_A_FILE'
   | 'FILE_TOO_LARGE'
+  | 'EMPTY_FILE'
+  | 'PATH_OUT_OF_BOUNDS'
   | 'IO_ERROR'
   | 'INVALID_ENCODING'
   | 'CHECKSUM_MISMATCH'
