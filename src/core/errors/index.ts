@@ -116,3 +116,26 @@ export class ContentSchemaError extends ValidationError {
 export function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
+
+/** Format any failure consistently, preserving its machine-readable code. */
+export function formatError(error: unknown): string {
+  if (QiyzdError.is(error)) {
+    return `[${error.code}] ${error.message}`;
+  }
+  return `[UNEXPECTED] ${describeError(error)}`;
+}
+
+/** Map an error to the process exit code: help=0, usage=2, all failures=1. */
+export function exitCodeForError(error: unknown): number {
+  if (QiyzdError.is(error)) {
+    if (error.code === 'CLI_HELP') return EXIT_CODE.OK;
+    if (error.code === 'CLI_USAGE') return EXIT_CODE.USAGE;
+  }
+  return EXIT_CODE.FAILURE;
+}
+
+/** Normalize an unknown thrown value into a QiyzdError without losing information. */
+export function toQiyzdError(error: unknown, code: ErrorCode = 'UNEXPECTED'): QiyzdError {
+  if (QiyzdError.is(error)) return error;
+  return new QiyzdError(code, describeError(error), { cause: error });
+}
