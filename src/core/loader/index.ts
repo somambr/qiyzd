@@ -50,6 +50,56 @@ export function resolveDocumentPath(path: string, root = process.cwd()): string 
   return isAbsolute(path) ? path : resolve(root, path);
 }
 
+/**
+ * Resolve a path relative to `root` and reject any traversal outside of it.
+ * Absolute paths inside `root` are accepted; absolute paths elsewhere are rejected.
+ */
+export function resolveContainedPath(
+  path: string,
+  root = process.cwd(),
+  label = 'path',
+): string {
+  const base = resolve(root);
+  if (typeof path !== 'string' || path.trim().length === 0) {
+    throw new LoaderError('IO_ERROR', `${label} must not be empty`);
+  }
+  if (path.includes('\0')) {
+    throw new LoaderError('PATH_OUT_OF_BOUNDS', `${label} contains NUL byte`, {
+      details: { path, root: base },
+    });
+  }
+  const candidate = isAbsolute(path) ? resolve(path) : resolve(base, path);
+  const rel = relative(base, candidate);
+  if (rel === '' || rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel)) {
+    throw new LoaderError('PATH_OUT_OF_BOUNDS', `${label} escapes workspace root: ${path}`, {
+      details: { path, root: base, resolved: candidate },
+    });
+  }
+  return candidate;
+}
+
+/** Reject path patterns that could escape a workspace when serialized into artifacts. */
+export function assertSafeRelativePath(path: string, label = 'path'): void {
+  if (typeof path !== 'string' || path.trim().length === 0) {
+    throw new LoaderError('PATH_OUT_OF_BOUNDS', `${label} must not be empty`);
+  }
+  const normalized = toPosixPath(path);
+  if (
+    normalized.startsWith('/') ||
+    normalized.startsWith('../') ||
+    normalized.includes('/../') ||
+    normalized.endsWith('/..') ||
+    /^[a-zA-Z]:/.test(normalized) ||
+    normalized.includes('\0') ||
+    normalized.includes('\\') ||
+    normalized.includes('//')
+  ) {
+    throw new LoaderError('PATH_OUT_OF_BOUNDS', `Unsafe relative ${label}: ${path}`, {
+      details: { path },
+    });
+  }
+}
+
 /** Read a regular file with an explicit size guard. */
 export function loadBytes(path: string, options: { root?: string; maxBytes?: number } = {}): LoadedFile {
   const target = resolveDocumentPath(path, options.root);
