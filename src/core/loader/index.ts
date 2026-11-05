@@ -128,6 +128,11 @@ export function loadBytes(path: string, options: { root?: string; maxBytes?: num
       details: { path: target },
     });
   }
+  if (stats.size === 0) {
+    throw new LoaderError('EMPTY_FILE', `Input file is empty: ${target}`, {
+      details: { path: target },
+    });
+  }
   if (stats.size > maxBytes) {
     throw new LoaderError('FILE_TOO_LARGE', `Document exceeds maximum size of ${maxBytes} bytes`, {
       details: { path: target, bytes: stats.size, maxBytes },
