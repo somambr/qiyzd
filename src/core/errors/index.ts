@@ -30,6 +30,13 @@ export type ErrorCode =
   | 'CLI_USAGE'
   | 'UNEXPECTED';
 
+/** Exit codes for CLI and entrypoint failure policy. */
+export const EXIT_CODE = {
+  OK: 0,
+  FAILURE: 1,
+  USAGE: 2,
+} as const;
+
 export interface ErrorOptions {
   cause?: unknown;
   details?: Record<string, unknown>;
