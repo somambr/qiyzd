@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { DEFAULT_BASELINE_PATH, DEFAULT_SCHEMA_PATH, MAX_DOCUMENT_BYTES } from '../constants.ts';
-import { describeError, LoaderError, type ErrorOptions } from '../errors/index.ts';
+import { describeError, LoaderError } from '../errors/index.ts';
 import type { BaselineConfig } from '../../types.ts';
 
 export interface JsonSchemaNode {
