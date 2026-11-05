@@ -41,7 +41,7 @@ export function toPosixPath(path: string): string {
 }
 
 export function resolveDocumentPath(path: string, root = process.cwd()): string {
-  if (!path || path.trim().length === 0) {
+  if (typeof path !== 'string' || path.trim().length === 0) {
     throw new LoaderError('IO_ERROR', 'Document path must not be empty');
   }
   return isAbsolute(path) ? path : resolve(root, path);
