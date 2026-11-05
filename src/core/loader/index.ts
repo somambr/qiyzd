@@ -44,6 +44,9 @@ export function resolveDocumentPath(path: string, root = process.cwd()): string 
   if (typeof path !== 'string' || path.trim().length === 0) {
     throw new LoaderError('IO_ERROR', 'Document path must not be empty');
   }
+  if (path.includes('\0')) {
+    throw new LoaderError('PATH_OUT_OF_BOUNDS', `Document path contains NUL byte: ${path}`);
+  }
   return isAbsolute(path) ? path : resolve(root, path);
 }
 
