@@ -102,7 +102,9 @@ export function assertSafeRelativePath(path: string, label = 'path'): void {
 
 /** Read a regular file with an explicit size guard. */
 export function loadBytes(path: string, options: { root?: string; maxBytes?: number } = {}): LoadedFile {
-  const target = resolveDocumentPath(path, options.root);
+  const target = options.root
+    ? resolveContainedPath(path, options.root, 'Document path')
+    : resolveDocumentPath(path);
   const maxBytes = options.maxBytes ?? MAX_DOCUMENT_BYTES;
   if (!existsSync(target)) {
     throw new LoaderError('FILE_NOT_FOUND', `Input file not found: ${target}`, {
