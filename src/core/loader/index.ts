@@ -180,6 +180,7 @@ export function parseJson<T = unknown>(
   } catch (error) {
     throw new LoaderError(code, `Invalid ${label} JSON: ${describeError(error)}`, {
       cause: error,
+      details: { label },
     });
   }
 }
