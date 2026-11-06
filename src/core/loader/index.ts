@@ -147,6 +147,12 @@ export function loadBytes(path: string, options: { root?: string; maxBytes?: num
       details: { path: target },
     });
   }
+  if (bytes.length === 0) {
+    throw new LoaderError('EMPTY_FILE', `Input file is empty: ${target}`, {
+      details: { path: target },
+    });
+  }
+  return { path: target, bytes };
 }
 
 export function loadText(path: string, options: { root?: string; maxBytes?: number } = {}): string {
