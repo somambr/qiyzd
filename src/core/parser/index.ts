@@ -161,6 +161,58 @@ export function countDomainOccurrences(text: string): Record<string, number> {
   );
 }
 
+export function validateLinkTarget(raw: string, label = 'link'): string {
+  if (typeof raw !== 'string' || raw.trim().length === 0) {
+    throw new ParserError('BAD_LINK', `${label} target must not be empty`);
+  }
+  const ascii = normalizeFullwidth(raw).normalize('NFC').trim();
+  if (ascii.length > 2048) {
+    throw new ParserError('BAD_LINK', `${label} target exceeds 2048 characters`, {
+      details: { length: ascii.length },
+    });
+  }
+  if (/[\s<>"'`\\]/.test(ascii)) {
+    throw new ParserError('BAD_LINK', `${label} target contains forbidden characters: ${raw}`, {
+      details: { raw },
+    });
+  }
+  const schemeMatch = ascii.match(/^([a-z][a-z0-9+.-]*):/i);
+  if (schemeMatch) {
+    const scheme = schemeMatch[1].toLowerCase();
+    if (!ALLOWED_LINK_PROTOCOLS.includes(scheme as (typeof ALLOWED_LINK_PROTOCOLS)[number])) {
+      const code = (BLOCKED_LINK_PROTOCOLS as readonly string[]).includes(scheme)
+        ? 'UNSAFE_PROTOCOL'
+        : 'BAD_LINK';
+      throw new ParserError(code, `Disallowed ${label} protocol "${scheme}": ${raw}`, {
+        details: { scheme, raw },
+      });
+    }
+    const rest = ascii.slice(schemeMatch[0].length);
+    if (!rest.startsWith('//')) {
+      throw new ParserError('BAD_LINK', `Malformed ${label} URL (expected scheme followed by //): ${raw}`, {
+        details: { raw },
+      });
+    }
+    const authority = rest.slice(2).split(/[/?#]/, 1)[0];
+    if (!authority) {
+      throw new ParserError('BAD_LINK', `${label} URL is missing a host: ${raw}`, {
+        details: { raw },
+      });
+    }
+    if (/[^\w.-]/.test(authority.replace(/^[^@]*@/, ''))) {
+      throw new ParserError('BAD_LINK', `${label} URL has an invalid authority: ${raw}`, {
+        details: { raw },
+      });
+    }
+    if (/^(?:javascript|data|vbscript|file):/i.test(authority)) {
+      throw new ParserError('UNSAFE_PROTOCOL', `Unsafe protocol embedded in ${label}: ${raw}`, {
+        details: { raw },
+      });
+    }
+  }
+  return ascii;
+}
+
 export function extractMetadata(text: string): Metadata {
   const lines = splitLines(text);
   const heading = lines.find((line) => /<h1[^>]*>/i.test(line));
