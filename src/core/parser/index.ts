@@ -97,9 +97,6 @@ export function analyzeEncoding(bytes: Uint8Array): EncodingInfo {
 }
 
 export function buildInventory(path: string, bytes: Uint8Array): FileInventory {
-  if (bytes.length > MAX_DOCUMENT_BYTES) {
-    throw new DocumentAnalysisError('IO_ERROR', `Document exceeds maximum size of ${MAX_DOCUMENT_BYTES} bytes`);
-  }
   const encoding = analyzeEncoding(bytes);
   const text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
   const body = encoding.hasBom ? text.slice(1) : text;
