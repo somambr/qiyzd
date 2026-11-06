@@ -138,6 +138,7 @@ export function loadBytes(path: string, options: { root?: string; maxBytes?: num
       details: { path: target, bytes: stats.size, maxBytes },
     });
   }
+  let bytes: Buffer;
   try {
     return { path: target, bytes: readFileSync(target) };
   } catch (error) {
