@@ -140,7 +140,7 @@ export function loadBytes(path: string, options: { root?: string; maxBytes?: num
   }
   let bytes: Buffer;
   try {
-    return { path: target, bytes: readFileSync(target) };
+    bytes = readFileSync(target);
   } catch (error) {
     throw new LoaderError('IO_ERROR', `Unable to read file: ${target}`, {
       cause: error,
