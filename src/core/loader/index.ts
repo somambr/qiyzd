@@ -156,7 +156,15 @@ export function loadBytes(path: string, options: { root?: string; maxBytes?: num
 }
 
 export function loadText(path: string, options: { root?: string; maxBytes?: number } = {}): string {
-  return new TextDecoder('utf-8', { fatal: false }).decode(loadBytes(path, options).bytes);
+  const { bytes } = loadBytes(path, options);
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch (error) {
+    throw new LoaderError('INVALID_ENCODING', `Input file is not valid UTF-8: ${path}`, {
+      cause: error,
+      details: { path },
+    });
+  }
 }
 
 export function parseJson<T = unknown>(raw: string, code: ErrorOptions['cause'] extends never ? never : 'SCHEMA_LOAD_FAILED' | 'PARSE_FAILED', label: string): T {
