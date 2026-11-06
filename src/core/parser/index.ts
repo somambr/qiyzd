@@ -4,7 +4,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { MAX_DOCUMENT_BYTES } from '../constants.ts';
+import { ALLOWED_LINK_PROTOCOLS, BLOCKED_LINK_PROTOCOLS, MAX_DOCUMENT_BYTES } from '../constants.ts';
 import { DocumentAnalysisError, ParserError } from '../errors/index.ts';
 import type {
   EncodingInfo,
