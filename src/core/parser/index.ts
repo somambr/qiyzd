@@ -66,7 +66,9 @@ export function analyzeEncoding(bytes: Uint8Array): EncodingInfo {
     throw new DocumentAnalysisError('EMPTY_FILE', 'Document is empty');
   }
   if (bytes.length > MAX_DOCUMENT_BYTES) {
-    throw new DocumentAnalysisError('IO_ERROR', `Document exceeds maximum size of ${MAX_DOCUMENT_BYTES} bytes`);
+    throw new DocumentAnalysisError('FILE_TOO_LARGE', `Document exceeds maximum size of ${MAX_DOCUMENT_BYTES} bytes`, {
+      details: { bytes: bytes.length, maxBytes: MAX_DOCUMENT_BYTES },
+    });
   }
   const hasBom =
     bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
