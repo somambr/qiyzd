@@ -167,7 +167,14 @@ export function loadText(path: string, options: { root?: string; maxBytes?: numb
   }
 }
 
-export function parseJson<T = unknown>(raw: string, code: ErrorOptions['cause'] extends never ? never : 'SCHEMA_LOAD_FAILED' | 'PARSE_FAILED', label: string): T {
+export function parseJson<T = unknown>(
+  raw: string,
+  code: 'SCHEMA_LOAD_FAILED' | 'PARSE_FAILED',
+  label: string,
+): T {
+  if (raw.trim().length === 0) {
+    throw new LoaderError(code, `Empty ${label} JSON document`, { details: { label } });
+  }
   try {
     return JSON.parse(raw) as T;
   } catch (error) {
