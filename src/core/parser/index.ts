@@ -62,6 +62,9 @@ export function detectLineEnding(text: string): EncodingInfo['lineEnding'] {
 }
 
 export function analyzeEncoding(bytes: Uint8Array): EncodingInfo {
+  if (bytes.length === 0) {
+    throw new DocumentAnalysisError('EMPTY_FILE', 'Document is empty');
+  }
   if (bytes.length > MAX_DOCUMENT_BYTES) {
     throw new DocumentAnalysisError('IO_ERROR', `Document exceeds maximum size of ${MAX_DOCUMENT_BYTES} bytes`);
   }
