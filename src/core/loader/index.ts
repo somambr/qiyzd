@@ -178,8 +178,7 @@ export function parseJson<T = unknown>(
   try {
     return JSON.parse(raw) as T;
   } catch (error) {
-    const errCode = code === 'SCHEMA_LOAD_FAILED' ? 'SCHEMA_LOAD_FAILED' : 'PARSE_FAILED';
-    throw new LoaderError(errCode, `Invalid ${label} JSON: ${describeError(error)}`, {
+    throw new LoaderError(code, `Invalid ${label} JSON: ${describeError(error)}`, {
       cause: error,
     });
   }
