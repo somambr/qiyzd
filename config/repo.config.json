@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "schemaPath": "config/content-schema.json",
+  "baselinePath": "config/baseline.json",
+  "archivePath": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md",
+  "contentDir": "content",
+  "outputDir": "dist",
+  "include": ["**/*.md", "**/*.json"],
+  "exclude": ["index.json", "migration-map.json"],
+  "generatedAt": "2026-10-28T00:00:00Z",
+  "strict": true,
+  "limits": {
+    "maxDocumentBytes": 5242880,
+    "maxFiles": 1000,
+    "maxErrors": 50
+  }
+}
