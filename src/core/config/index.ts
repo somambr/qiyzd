@@ -28,3 +28,18 @@ export const DEFAULT_PIPELINE_CONFIG: PipelineConfig = {
     maxErrors: 50,
   },
 };
+
+const ISO_DATE_TIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function assertSafeField(raw: unknown, field: keyof PipelineConfig): string {
+  if (typeof raw !== 'string' || raw.trim().length === 0) {
+    throw new ConfigError(`config.${field} must be a non-empty string`);
+  }
+  assertSafeRelativePath(raw, `config.${field}`);
+  return toPosixPath(raw);
+}
+
