@@ -43,3 +43,23 @@ function assertSafeField(raw: unknown, field: keyof PipelineConfig): string {
   return toPosixPath(raw);
 }
 
+function assertPositiveInteger(value: unknown, label: string): number {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value <= 0) {
+    throw new ConfigError(`${label} must be a positive integer`);
+  }
+  return value;
+}
+
+function assertStringArray(value: unknown, label: string): string[] {
+  if (!Array.isArray(value) || value.length === 0) {
+    throw new ConfigError(`${label} must be a non-empty array of strings`);
+  }
+  for (const item of value) {
+    if (typeof item !== 'string' || item.trim().length === 0 || item.includes('\0')) {
+      throw new ConfigError(`${label} contains an invalid pattern`);
+    }
+  }
+  return [...value];
+}
+
+/** Validate an untrusted configuration object and return a normalized copy. */
