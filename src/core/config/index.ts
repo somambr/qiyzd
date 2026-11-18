@@ -105,3 +105,15 @@ export function validatePipelineConfig(raw: unknown): PipelineConfig {
     limits,
   };
 }
+
+/** Load `config/repo.config.json` (or a custom path) from the workspace root. */
+export function loadRepoConfig(
+  path = DEFAULT_CONFIG_PATH,
+  options: { root?: string } = {},
+): PipelineConfig {
+  const raw = loadJsonDocument<unknown>(path, 'repo config', {
+    root: options.root,
+    maxBytes: DEFAULT_PIPELINE_CONFIG.limits.maxDocumentBytes,
+  });
+  return validatePipelineConfig(raw);
+}
