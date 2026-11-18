@@ -229,3 +229,71 @@ export interface MigrationMap {
 }
 
 export type ContentDocument = ContentIndex | MigrationMap;
+
+/** Declarative configuration for the deterministic content build pipeline. */
+export interface PipelineConfig {
+  version: 1;
+  schemaPath: string;
+  baselinePath: string;
+  archivePath: string;
+  contentDir: string;
+  outputDir: string;
+  include: string[];
+  exclude: string[];
+  generatedAt: string;
+  strict: boolean;
+  limits: {
+    maxDocumentBytes: number;
+    maxFiles: number;
+    maxErrors: number;
+  };
+}
+
+export type DiagnosticSeverity = 'error' | 'warning';
+
+export interface Diagnostic {
+  path: string;
+  line: number;
+  code: string;
+  severity: DiagnosticSeverity;
+  message: string;
+}
+
+export interface IndexedFile {
+  path: string;
+  kind: 'markdown' | 'json';
+  bytes: number;
+  sha256: string;
+  id: string | null;
+  title: string | null;
+  date: string | null;
+  category: string | null;
+  errors: number;
+  warnings: number;
+}
+
+export interface ContentCatalog {
+  documentType: 'content-catalog';
+  schemaVersion: 1;
+  generatedAt: string;
+  contentDir: string;
+  fileCount: number;
+  errorCount: number;
+  warningCount: number;
+  files: IndexedFile[];
+}
+
+export interface PipelineArtifact {
+  path: string;
+  content: string;
+  sha256: string;
+}
+
+export interface PipelineResult {
+  ok: boolean;
+  code: number;
+  generatedAt: string;
+  diagnostics: Diagnostic[];
+  catalog: ContentCatalog;
+  artifacts: PipelineArtifact[];
+}
