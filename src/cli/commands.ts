@@ -120,3 +120,41 @@ function formatResult(result: PipelineResult, options: CommandOptions, config: P
   return lines.join('\n') + '\n';
 }
 
+export function runCommand(args: string[]): CommandResult {
+  try {
+    const options = parseCommandArgs(args);
+    if (options.command === 'help') {
+      return { code: EXIT_CODE.OK, stdout: PIPELINE_USAGE, stderr: '' };
+    }
+    const config = loadRepoConfig(options.configPath, { root: options.root });
+    const result = runPipeline({
+      config,
+      root: options.root,
+      withDerivedArtifacts: options.withDerivedArtifacts,
+    });
+    let stdout = formatResult(result, options, config);
+    if (result.ok && (options.command === 'index' || options.command === 'build')) {
+      const written = writePipelineArtifacts(result, { root: options.root, config });
+      if (!options.json) {
+        stdout += `Wrote ${written.length} artifact(s):\n${written.map((p) => `  ${p}`).join('\n')}\n`;
+      }
+    }
+    if (!result.ok) {
+      return {
+        code: result.code,
+        stdout,
+        stderr: `[PIPELINE_BLOCKED] Content validation failed; build output not written.\n`,
+      };
+    }
+    return { code: EXIT_CODE.OK, stdout, stderr: '' };
+  } catch (error) {
+    if (QiyzdError.is(error) && error.code === 'CLI_HELP') {
+      return { code: EXIT_CODE.OK, stdout: PIPELINE_USAGE, stderr: '' };
+    }
+    return {
+      code: QiyzdError.is(error) && error.code === 'CLI_USAGE' ? EXIT_CODE.USAGE : EXIT_CODE.FAILURE,
+      stdout: '',
+      stderr: `${formatError(error)}\n`,
+    };
+  }
+}
