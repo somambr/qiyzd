@@ -89,3 +89,34 @@ export function parseCommandArgs(args: string[]): CommandOptions {
   return { command, configPath, root, json, withDerivedArtifacts };
 }
 
+function formatResult(result: PipelineResult, options: CommandOptions, config: PipelineConfig): string {
+  if (options.json) {
+    return JSON.stringify(
+      {
+        ok: result.ok,
+        command: options.command,
+        generatedAt: result.generatedAt,
+        catalog: result.catalog,
+        diagnostics: result.diagnostics,
+        artifacts: options.command === 'index' || options.command === 'build'
+          ? result.artifacts.map((f) => ({ path: f.path, sha256: f.sha256, bytes: Buffer.byteLength(f.content, 'utf8') }))
+          : [],
+      },
+      null,
+      2,
+    ) + '\n';
+  }
+  const lines: string[] = [];
+  if (options.command === 'validate') {
+    lines.push(formatDiagnostics(result.diagnostics, config.limits.maxErrors));
+    lines.push(`Checked ${result.catalog.fileCount} file(s) in ${config.contentDir}.`);
+  } else if (options.command === 'index') {
+    lines.push(`Catalog: ${config.outputDir}/catalog.json (${result.catalog.fileCount} file(s))`);
+    lines.push(formatDiagnostics(result.diagnostics, config.limits.maxErrors));
+  } else {
+    lines.push(`Build ${result.ok ? 'succeeded' : 'blocked'}: ${result.catalog.fileCount} file(s) indexed.`);
+    lines.push(formatDiagnostics(result.diagnostics, config.limits.maxErrors));
+  }
+  return lines.join('\n') + '\n';
+}
+
