@@ -63,3 +63,45 @@ function assertStringArray(value: unknown, label: string): string[] {
 }
 
 /** Validate an untrusted configuration object and return a normalized copy. */
+export function validatePipelineConfig(raw: unknown): PipelineConfig {
+  if (!isObject(raw)) {
+    throw new ConfigError('Configuration root must be an object');
+  }
+  if (raw.version !== 1) {
+    throw new ConfigError(`Unsupported configuration version: ${String(raw.version)} (expected 1)`);
+  }
+  const generatedAt = raw.generatedAt;
+  if (typeof generatedAt !== 'string' || !ISO_DATE_TIME_RE.test(generatedAt)) {
+    throw new ConfigError('config.generatedAt must be an ISO-8601 UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)');
+  }
+  const strict = raw.strict;
+  if (typeof strict !== 'boolean') {
+    throw new ConfigError('config.strict must be a boolean');
+  }
+  if (!isObject(raw.limits)) {
+    throw new ConfigError('config.limits must be an object');
+  }
+  const limits = {
+    maxDocumentBytes: assertPositiveInteger(raw.limits.maxDocumentBytes, 'config.limits.maxDocumentBytes'),
+    maxFiles: assertPositiveInteger(raw.limits.maxFiles, 'config.limits.maxFiles'),
+    maxErrors: assertPositiveInteger(raw.limits.maxErrors, 'config.limits.maxErrors'),
+  };
+  const contentDir = assertSafeField(raw.contentDir, 'contentDir');
+  const outputDir = assertSafeField(raw.outputDir, 'outputDir');
+  if (contentDir === outputDir || outputDir.startsWith(`${contentDir}/`)) {
+    throw new ConfigError('config.outputDir must not overlap config.contentDir');
+  }
+  return {
+    version: 1,
+    schemaPath: assertSafeField(raw.schemaPath, 'schemaPath'),
+    baselinePath: assertSafeField(raw.baselinePath, 'baselinePath'),
+    archivePath: assertSafeField(raw.archivePath, 'archivePath'),
+    contentDir,
+    outputDir,
+    include: assertStringArray(raw.include, 'config.include'),
+    exclude: assertStringArray(raw.exclude, 'config.exclude'),
+    generatedAt,
+    strict,
+    limits,
+  };
+}
