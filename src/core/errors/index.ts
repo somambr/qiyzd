@@ -118,6 +118,20 @@ export class ContentSchemaError extends ValidationError {
   }
 }
 
+/** Raised when repository configuration cannot be loaded or is invalid. */
+export class ConfigError extends QiyzdError {
+  constructor(message: string, code: 'CONFIG_LOAD_FAILED' | 'CONFIG_INVALID' = 'CONFIG_INVALID', options: ErrorOptions = {}) {
+    super(code, message, options);
+  }
+}
+
+/** Raised when a pipeline stage blocks on invalid content or failed verification. */
+export class PipelineError extends QiyzdError {
+  constructor(message: string, code: 'CONTENT_INVALID' | 'INDEX_FAILED' | 'PIPELINE_BLOCKED' = 'PIPELINE_BLOCKED', options: ErrorOptions = {}) {
+    super(code, message, options);
+  }
+}
+
 export function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
