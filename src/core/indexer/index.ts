@@ -19,3 +19,24 @@ export interface FileInspection {
   category: string | null;
   diagnostics: Diagnostic[];
 }
+
+const FRONT_MATTER_RE = /^---\n([\s\S]*?)\n---\n?/;
+
+export function parseFrontMatter(content: string): Record<string, string> {
+  const match = content.match(FRONT_MATTER_RE);
+  if (!match) return {};
+  const result: Record<string, string> = {};
+  for (const line of match[1].split('\n')) {
+    const pair = line.match(/^([A-Za-z][A-Za-z0-9_]*):\s*(.+?)\s*$/);
+    if (!pair) continue;
+    const value = pair[2].trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      result[pair[1]] = value.slice(1, -1);
+    } else {
+      result[pair[1]] = value;
+    }
+  }
+  return result;
+}
+
+/** Stable identifier derived from the normalized workspace-relative path. */
