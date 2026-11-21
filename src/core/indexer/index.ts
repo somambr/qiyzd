@@ -40,3 +40,11 @@ export function parseFrontMatter(content: string): Record<string, string> {
 }
 
 /** Stable identifier derived from the normalized workspace-relative path. */
+export function pathToId(path: string): string {
+  return toPosixPath(path)
+    .toLowerCase()
+    .replace(/\.(md|json)$/i, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
