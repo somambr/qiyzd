@@ -283,3 +283,42 @@ export function runPipeline(options: PipelineOptions = {}): PipelineResult {
     artifacts,
   };
 }
+
+/** Format diagnostics into a stable, human-readable block for CLI output. */
+export function formatDiagnostics(diagnostics: Diagnostic[], maxErrors = 50): string {
+  const errors = diagnostics.filter((d) => d.severity === 'error');
+  const warnings = diagnostics.filter((d) => d.severity === 'warning');
+  const lines = [
+    `Diagnostics: ${errors.length} error(s), ${warnings.length} warning(s)`,
+    ...errors.slice(0, maxErrors).map((d) => `  [error] [${d.code}] ${d.path}:${d.line} ${d.message}`),
+    ...warnings.slice(0, maxErrors).map((d) => `  [warning] [${d.code}] ${d.path}:${d.line} ${d.message}`),
+  ];
+  if (errors.length > maxErrors || warnings.length > maxErrors) {
+    lines.push('  ... additional diagnostics truncated');
+  }
+  return lines.join('\n');
+}
+
+/** Write pipeline artifacts into `config.outputDir` only after successful validation. */
+export function writePipelineArtifacts(
+  result: PipelineResult,
+  options: { root?: string; config?: PipelineConfig } = {},
+): string[] {
+  const root = options.root ? resolve(options.root) : process.cwd();
+  const config = options.config ?? loadRepoConfig(DEFAULT_CONFIG_PATH, { root });
+  if (!result.ok) {
+    throw new PipelineError('Refusing to write build output for a blocked pipeline', 'PIPELINE_BLOCKED');
+  }
+  const written: string[] = [];
+  for (const artifact of result.artifacts) {
+    assertSafeRelativePath(artifact.path, 'artifact path');
+    if (!artifact.path.startsWith(`${config.outputDir}/`)) {
+      throw new PipelineError(`Artifact escapes configured output directory: ${artifact.path}`, 'PIPELINE_BLOCKED');
+    }
+    const target = resolve(root, artifact.path);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, artifact.content, { encoding: 'utf8', flag: 'w' });
+    written.push(artifact.path);
+  }
+  return written;
+}
