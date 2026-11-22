@@ -173,3 +173,113 @@ function inspectMarkdown(
   return { path, kind: 'markdown', bytes, sha256, id, title, date, category, diagnostics };
 }
 
+function inspectJson(
+  path: string,
+  content: string,
+  bytes: number,
+  sha256: string,
+  schema: JsonSchemaRoot,
+): FileInspection {
+  const diagnostics: Diagnostic[] = [];
+  if (content.includes('\r') || content.charCodeAt(0) === 0xfeff) {
+    diagnostics.push(diagnostic(path, 'ENCODING_INVALID', 'JSON must be LF UTF-8 without BOM'));
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(content);
+  } catch (error) {
+    diagnostics.push(
+      diagnostic(path, 'PARSE_FAILED', `Invalid JSON: ${error instanceof Error ? error.message : String(error)}`),
+    );
+    return { path, kind: 'json', bytes, sha256, id: pathToId(path), title: null, date: null, category: null, diagnostics };
+  }
+  if (
+    parsed !== null &&
+    typeof parsed === 'object' &&
+    !Array.isArray(parsed) &&
+    (parsed as Record<string, unknown>).documentType === 'content-catalog'
+  ) {
+    diagnostics.push(diagnostic(path, 'SCHEMA_INVALID', 'content-catalog is a generated artifact, not source content'));
+    return { path, kind: 'json', bytes, sha256, id: pathToId(path), title: null, date: null, category: null, diagnostics };
+  }
+  const result = validateContentDocument(parsed, schema);
+  for (const message of result.errors) {
+    diagnostics.push(diagnostic(path, 'SCHEMA_INVALID', message));
+  }
+  return {
+    path,
+    kind: 'json',
+    bytes,
+    sha256,
+    id: pathToId(path),
+    title: null,
+    date: null,
+    category: null,
+    diagnostics,
+  };
+}
+
+/** Run the full deterministic pipeline and return a structured result. */
+export function runPipeline(options: PipelineOptions = {}): PipelineResult {
+  const root = options.root ? resolve(options.root) : process.cwd();
+  const config = options.config ?? loadRepoConfig(options.configPath ?? DEFAULT_CONFIG_PATH, { root });
+  const schema = options.schema ?? loadContentSchema(config.schemaPath, { root });
+  assertSafeRelativePath(config.contentDir, 'config.contentDir');
+  assertSafeRelativePath(config.outputDir, 'config.outputDir');
+
+  const catalogPath = `${config.outputDir}/catalog.json`;
+  const allFiles = discoverFiles(config.contentDir, root);
+  if (allFiles.length > config.limits.maxFiles) {
+    throw new PipelineError(
+      `Content directory contains ${allFiles.length} files, exceeding limit ${config.limits.maxFiles}`,
+      'PIPELINE_BLOCKED',
+    );
+  }
+  const selected = allFiles.filter((file) => isSelected(file, config.include, config.exclude));
+  const diagnostics: Diagnostic[] = [];
+  const inspections: FileInspection[] = [];
+
+  for (const filePath of selected) {
+    const loaded = loadBytes(filePath, { root, maxBytes: config.limits.maxDocumentBytes });
+    const content = new TextDecoder('utf-8', { fatal: true }).decode(loaded.bytes);
+    const sha256 = sha256Text(content);
+    const inspection =
+      filePath.endsWith('.md')
+        ? inspectMarkdown(filePath, content, loaded.bytes.length, sha256)
+        : inspectJson(filePath, content, loaded.bytes.length, sha256, schema);
+    inspections.push(inspection);
+    diagnostics.push(...inspection.diagnostics);
+  }
+
+  const catalog: ContentCatalog = buildContentCatalog(inspections, {
+    generatedAt: config.generatedAt,
+    contentDir: config.contentDir,
+  });
+  const artifacts: PipelineArtifact[] = [];
+  const catalogContent = serializeCatalog(catalog, catalogPath);
+  assertLfUtf8NoBom(catalogContent, catalogPath);
+  artifacts.push({ path: catalogPath, content: catalogContent, sha256: sha256Text(catalogContent) });
+
+  if (options.withDerivedArtifacts) {
+    const derived = generateArtifacts({
+      archivePath: config.archivePath,
+      generatedAt: config.generatedAt,
+    });
+    for (const file of derived.files) {
+      const target = `${config.outputDir}/${file.path}`;
+      assertLfUtf8NoBom(file.content, target);
+      artifacts.push({ path: target, content: file.content, sha256: file.sha256 });
+    }
+  }
+
+  const errorDiagnostics = diagnostics.filter((d) => d.severity === 'error');
+  const blocked = errorDiagnostics.length > 0 || (config.strict && diagnostics.length > 0);
+  return {
+    ok: !blocked,
+    code: blocked ? EXIT_CODE.FAILURE : EXIT_CODE.OK,
+    generatedAt: config.generatedAt,
+    diagnostics,
+    catalog,
+    artifacts,
+  };
+}
