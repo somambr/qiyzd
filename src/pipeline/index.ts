@@ -126,3 +126,50 @@ function diagnostic(
   return { path, line, code, severity, message };
 }
 
+function inspectMarkdown(
+  path: string,
+  content: string,
+  bytes: number,
+  sha256: string,
+): FileInspection {
+  const diagnostics: Diagnostic[] = [];
+  if (content.includes('\r') || content.charCodeAt(0) === 0xfeff) {
+    diagnostics.push(diagnostic(path, 'ENCODING_INVALID', 'Markdown must be LF UTF-8 without BOM'));
+  }
+  if (content.includes('\0')) {
+    diagnostics.push(diagnostic(path, 'ENCODING_INVALID', 'Markdown contains NUL bytes'));
+  }
+  const frontMatter = parseFrontMatter(content);
+  const id = frontMatter.id ?? null;
+  const title = frontMatter.title ?? null;
+  const date = frontMatter.date ?? null;
+  const category = frontMatter.category ?? null;
+
+  if (!id || !/^[a-z0-9][a-z0-9-]*$/.test(id)) {
+    diagnostics.push(diagnostic(path, 'MISSING_METADATA', 'Front matter "id" must be a kebab-case identifier'));
+  }
+  if (!title || title.trim().length === 0) {
+    diagnostics.push(diagnostic(path, 'MISSING_METADATA', 'Front matter "title" must not be empty'));
+  }
+  if (!date || !ISO_DATE_RE.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
+    diagnostics.push(diagnostic(path, 'INVALID_DATE', `Front matter "date" must be a valid ISO date, got ${JSON.stringify(date)}`));
+  }
+  if (frontMatter.encoding !== undefined && frontMatter.encoding !== 'utf-8') {
+    diagnostics.push(diagnostic(path, 'INVALID_ENCODING', `Unsupported front matter encoding: ${frontMatter.encoding}`));
+  }
+  if (frontMatter.lineEnding !== undefined && frontMatter.lineEnding !== 'LF') {
+    diagnostics.push(diagnostic(path, 'INVALID_ENCODING', `Front matter lineEnding must be LF: ${frontMatter.lineEnding}`));
+  }
+  if (frontMatter.defangedLinks !== undefined && frontMatter.defangedLinks !== 'true') {
+    diagnostics.push(diagnostic(path, 'UNSAFE_PROTOCOL', 'Front matter defangedLinks must be true'));
+  }
+  const body = content.replace(/^---\n[\s\S]*?\n---\n?/, '');
+  const rawLinks = body.match(/https?:\/\/[^\s<>()\[\]]+/gi) ?? [];
+  if (rawLinks.length > 0) {
+    diagnostics.push(
+      diagnostic(path, 'UNSAFE_PROTOCOL', `Found ${rawLinks.length} active HTTP(S) link(s); content must be defanged`),
+    );
+  }
+  return { path, kind: 'markdown', bytes, sha256, id, title, date, category, diagnostics };
+}
+
