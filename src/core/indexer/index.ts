@@ -84,3 +84,23 @@ export function buildContentCatalog(
   };
   return catalog;
 }
+
+export function serializeCatalog(catalog: ContentCatalog, path: string): string {
+  let content: string;
+  try {
+    content = JSON.stringify(catalog, null, 2) + '\n';
+  } catch (error) {
+    throw new RendererError('INDEX_FAILED', `Unable to serialize catalog ${path}`, {
+      cause: error,
+      details: { path },
+    });
+  }
+  if (content.includes('\r')) {
+    throw new RendererError('INDEX_FAILED', `Catalog ${path} contains CR characters`);
+  }
+  return content;
+}
+
+export function sha256Text(content: string): string {
+  return createHash('sha256').update(content, 'utf8').digest('hex');
+}
