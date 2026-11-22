@@ -54,3 +54,75 @@ const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ISO_DATE_TIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
 /** Translate a simple glob (`**`, `*`, `?`) into an anchored regular expression. */
+export function globToRegExp(glob: string): RegExp {
+  const posix = toPosixPath(glob);
+  let pattern = '^';
+  for (let i = 0; i < posix.length; i += 1) {
+    const ch = posix[i];
+    if (ch === '*') {
+      if (posix[i + 1] === '*') {
+        i += 1;
+        pattern += '.*';
+        if (posix[i + 1] === '/') {
+          i += 1;
+          pattern += '(?:.*/)?';
+        }
+      } else {
+        pattern += '[^/]*';
+      }
+    } else if (ch === '?') {
+      pattern += '[^/]';
+    } else {
+      pattern += ch.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+    }
+  }
+  return new RegExp(`${pattern}$`);
+}
+
+export function isSelected(
+  relativePath: string,
+  include: string[],
+  exclude: string[],
+): boolean {
+  const posix = toPosixPath(relativePath);
+  const included = include.some((pattern) => globToRegExp(pattern).test(posix));
+  if (!included) return false;
+  return !exclude.some((pattern) => globToRegExp(pattern).test(posix));
+}
+
+/** Recursively collect regular files under `dir`, returning sorted POSIX relative paths. */
+export function discoverFiles(dir: string, root = process.cwd()): string[] {
+  const target = resolve(root, dir);
+  if (!existsSync(target)) {
+    throw new PipelineError(`Content directory does not exist: ${dir}`, 'PIPELINE_BLOCKED');
+  }
+  if (!statSync(target).isDirectory()) {
+    throw new PipelineError(`Content path is not a directory: ${dir}`, 'PIPELINE_BLOCKED');
+  }
+  const found: string[] = [];
+  const walk = (current: string) => {
+    for (const entry of readdirSync(current, { withFileTypes: true }).sort((a, b) =>
+      a.name.localeCompare(b.name, 'en'),
+    )) {
+      const full = join(current, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.isFile()) {
+        found.push(toPosixPath(relative(root, full)));
+      }
+    }
+  };
+  walk(target);
+  return found.sort((a, b) => a.localeCompare(b, 'en'));
+}
+
+function diagnostic(
+  path: string,
+  code: string,
+  message: string,
+  severity: 'error' | 'warning' = 'error',
+  line = 1,
+): Diagnostic {
+  return { path, line, code, severity, message };
+}
+
