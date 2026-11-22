@@ -48,3 +48,39 @@ export function pathToId(path: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+export function buildContentCatalog(
+  inspections: FileInspection[],
+  options: { generatedAt: string; contentDir: string },
+): ContentCatalog {
+  const files: IndexedFile[] = inspections
+    .map((item) => {
+      assertSafeRelativePath(item.path, 'indexed file path');
+      const errors = item.diagnostics.filter((d) => d.severity === 'error').length;
+      const warnings = item.diagnostics.filter((d) => d.severity === 'warning').length;
+      return {
+        path: toPosixPath(item.path),
+        kind: item.kind,
+        bytes: item.bytes,
+        sha256: item.sha256,
+        id: item.id ?? pathToId(item.path),
+        title: item.title,
+        date: item.date,
+        category: item.category,
+        errors,
+        warnings,
+      };
+    })
+    .sort((a, b) => a.path.localeCompare(b.path, 'en'));
+
+  const catalog: ContentCatalog = {
+    documentType: 'content-catalog',
+    schemaVersion: 1,
+    generatedAt: options.generatedAt,
+    contentDir: toPosixPath(options.contentDir),
+    fileCount: files.length,
+    errorCount: files.reduce((sum, file) => sum + file.errors, 0),
+    warningCount: files.reduce((sum, file) => sum + file.warnings, 0),
+    files,
+  };
+  return catalog;
+}
