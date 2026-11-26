@@ -1,0 +1,13 @@
+{
+  "name": "qiyzd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Byte-exact legacy archive preservation and deterministic derived content pipeline",
+  "scripts": {
+    "test": "node --test",
+    "test:unit": "node --test tests/unit/core/*.test.ts",
+    "test:all": "node --test tests/*.test.ts tests/unit/core/*.test.ts",
+    "verify": "node src/entrypoints/verify.ts"
+  }
+}
