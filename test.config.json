@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "runner": {
+    "command": "node --test",
+    "testMatch": ["tests/**/*.test.ts"],
+    "timeoutMs": 30000,
+    "concurrency": 1
+  },
+  "paths": {
+    "unitRoot": "tests/unit/core",
+    "fixturesRoot": "tests/fixtures",
+    "validFixtures": "tests/fixtures/valid",
+    "invalidFixtures": "tests/fixtures/invalid",
+    "baseline": "config/baseline.json",
+    "schema": "config/content-schema.json",
+    "repoConfig": "config/repo.config.json",
+    "archive": "archive/legacy/2026玩家公告：01彩票安卓版版下载-国汇财经.md"
+  },
+  "baselineAssertions": {
+    "archiveSha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+    "generatedAt": "2026-10-28T00:00:00Z",
+    "entryCount": 3,
+    "keywordCount": 151,
+    "digestItemCount": 18,
+    "unresolvedSourceLinks": 18,
+    "normalizedLinkCount": 164,
+    "sectionMappingCount": 4,
+    "artifactCount": 5
+  },
+  "coverage": [
+    "src/core/errors/index.ts",
+    "src/core/constants.ts",
+    "src/core/loader/index.ts",
+    "src/core/parser/index.ts",
+    "src/core/validator/index.ts",
+    "src/core/config/index.ts",
+    "src/core/indexer/index.ts",
+    "src/core/renderer/index.ts"
+  ]
+}
