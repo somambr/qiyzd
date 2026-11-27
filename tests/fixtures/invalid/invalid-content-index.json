@@ -1,0 +1,28 @@
+{
+  "documentType": "content-index",
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-28T00:00:00Z",
+  "encoding": "utf-8",
+  "lineEnding": "CRLF",
+  "bom": true,
+  "sourceArchive": {
+    "path": "../outside.md",
+    "sha256": "NOT-A-SHA",
+    "bytes": 0,
+    "characters": 8449,
+    "lines": 455,
+    "encoding": "utf-8",
+    "lineEnding": "CRLF",
+    "bom": false,
+    "baselineSchemaVersion": 1
+  },
+  "entries": [],
+  "summary": {
+    "entryCount": 0,
+    "normalizedLinkCount": 1,
+    "keywordCount": 0,
+    "digestItemCount": 0,
+    "unresolvedSourceLinks": 0
+  },
+  "unexpected": true
+}
