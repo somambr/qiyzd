@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "schemaPath": "../escape/schema.json",
+  "baselinePath": "config/baseline.json",
+  "archivePath": "archive/legacy/example.md",
+  "contentDir": "content",
+  "outputDir": "content/generated",
+  "include": ["**/*.md"],
+  "exclude": [],
+  "generatedAt": "2026/10/28",
+  "strict": "yes",
+  "limits": {
+    "maxDocumentBytes": -1,
+    "maxFiles": 1000,
+    "maxErrors": 50
+  }
+}
