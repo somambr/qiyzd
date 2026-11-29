@@ -1,0 +1,76 @@
+{
+  "documentType": "content-index",
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-28T00:00:00Z",
+  "encoding": "utf-8",
+  "lineEnding": "LF",
+  "bom": false,
+  "sourceArchive": {
+    "path": "archive/legacy/example.md",
+    "sha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+    "bytes": 20285,
+    "characters": 8449,
+    "lines": 455,
+    "encoding": "utf-8",
+    "lineEnding": "CRLF",
+    "bom": false,
+    "baselineSchemaVersion": 1
+  },
+  "entries": [
+    {
+      "id": "fixture-valid-announcement",
+      "title": "免费技巧，两期必中，轻松上岸",
+      "normalizedTitle": "免费技巧，两期必中，轻松上岸",
+      "date": "2026-09-24",
+      "dateSource": "document-update-time",
+      "source": "Fixture",
+      "sourcePath": "archive/legacy/example.md",
+      "sourceSha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+      "sourceLines": { "startLine": 1, "endLine": 72 },
+      "category": "legacy-announcement",
+      "status": "archived-normalized",
+      "path": "content/announcements/fixture-valid-announcement.md",
+      "encoding": "utf-8",
+      "lineEnding": "LF",
+      "bom": false,
+      "frontMatter": {
+        "id": "fixture-valid-announcement",
+        "title": "免费技巧，两期必中，轻松上岸",
+        "date": "2026-09-24",
+        "source": "Fixture",
+        "sourceSha256": "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff",
+        "encoding": "utf-8",
+        "lineEnding": "LF",
+        "defangedLinks": true
+      },
+      "links": [
+        {
+          "raw": "６６ＲＹ．ＶＩＰ",
+          "normalized": "66ry[.]vip",
+          "kind": "fullwidth-domain",
+          "line": 1,
+          "defanged": true
+        }
+      ],
+      "keywords": [],
+      "digestItems": [],
+      "tags": ["archived", "normalized"],
+      "migration": {
+        "entryId": "fixture-valid-announcement",
+        "legacyPath": "archive/legacy/example.md",
+        "legacySections": ["promotional-banner"],
+        "legacyLines": [{ "startLine": 1, "endLine": 72 }],
+        "strategy": "extract-and-defang",
+        "ruleIds": ["R1"],
+        "preservedOriginal": true
+      }
+    }
+  ],
+  "summary": {
+    "entryCount": 1,
+    "normalizedLinkCount": 1,
+    "keywordCount": 0,
+    "digestItemCount": 0,
+    "unresolvedSourceLinks": 0
+  }
+}
