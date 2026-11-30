@@ -39,3 +39,21 @@ test('QiyzdError preserves code, details, name, cause, and JSON shape', () => {
   assert.equal(QiyzdError.is(error), true);
   assert.equal(QiyzdError.is({ code: 'IO_ERROR' }), false);
 });
+
+test('subclasses default to stable error codes and carry typed payloads', () => {
+  assert.equal(new ParserError('BAD_LINK', 'bad').code, 'BAD_LINK');
+  assert.equal(new DocumentAnalysisError('EMPTY_FILE', 'empty').code, 'EMPTY_FILE');
+  assert.equal(new RendererError('RENDER_FAILED', 'cr').code, 'RENDER_FAILED');
+  const validation = new ValidationError('failed', ['$.date'], { code: 'CONTENT_INVALID' });
+  assert.equal(validation.code, 'CONTENT_INVALID');
+  assert.deepEqual(validation.errors, ['$.date']);
+  assert.equal(new ContentSchemaError('bad schema').code, 'SCHEMA_INVALID');
+  assert.equal(new ContentMigrationError('bad migration').code, 'VALIDATION_FAILED');
+  assert.equal(new ContentMigrationError('bad archive', { code: 'CHECKSUM_MISMATCH' }).code, 'CHECKSUM_MISMATCH');
+  assert.equal(new ConfigError('bad config').code, 'CONFIG_INVALID');
+  assert.equal(new ConfigError('missing config', 'CONFIG_LOAD_FAILED').code, 'CONFIG_LOAD_FAILED');
+  assert.equal(new PipelineError('blocked').code, 'PIPELINE_BLOCKED');
+  assert.equal(new PipelineError('bad index', 'INDEX_FAILED').code, 'INDEX_FAILED');
+  assert.equal(new CliUsageError('help').code, 'CLI_HELP');
+  assert.equal(new CliUsageError('--unknown').code, 'CLI_USAGE');
+});
