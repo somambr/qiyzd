@@ -68,3 +68,32 @@ test('keyword-list and digest-feed announcements preserve expected counts and nu
   assert.match(digest, /\| digest-18 \|/);
   assert.equal((digest.match(/\| null \|/g) ?? []).length, BASELINE.unresolvedSourceLinks);
 });
+
+test('committed index and migration map satisfy schema and baseline summary', () => {
+  const indexRaw = readCommitted('content/index.json');
+  const mapRaw = readCommitted('content/migration-map.json');
+  const index = parseContentDocument(indexRaw);
+  const map = parseContentDocument(mapRaw);
+  assert.equal(index.documentType, 'content-index');
+  assert.equal(map.documentType, 'migration-map');
+  assert.equal(validateContentDocument(index).valid, true);
+  assert.equal(validateContentDocument(map).valid, true);
+
+  if (index.documentType !== 'content-index' || map.documentType !== 'migration-map') {
+    assert.fail('unexpected documentType');
+  }
+  assert.equal(index.sourceArchive.sha256, BASELINE.archiveSha256);
+  assert.equal(index.summary.entryCount, BASELINE.entryCount);
+  assert.equal(index.summary.keywordCount, BASELINE.keywordCount);
+  assert.equal(index.summary.digestItemCount, BASELINE.digestItemCount);
+  assert.equal(index.summary.unresolvedSourceLinks, BASELINE.unresolvedSourceLinks);
+  assert.equal(index.summary.normalizedLinkCount, BASELINE.normalizedLinkCount);
+  assert.equal(index.entries.length, BASELINE.entryCount);
+  assert.equal(map.sectionMappings.length, BASELINE.sectionMappingCount);
+  assert.equal(map.mappings.length, BASELINE.entryCount);
+  assert.deepEqual(map.verification, {
+    archiveUnmodified: true,
+    sha256MatchesBaseline: true,
+    derivedArtifactsOnly: true,
+  });
+});
