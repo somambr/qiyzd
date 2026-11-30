@@ -51,3 +51,12 @@ test('validatePipelineConfig validates limits and glob arrays', () => {
   assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, include: [] }), /non-empty array/);
   assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, exclude: [''] }), /invalid pattern/);
 });
+
+test('loadRepoConfig surfaces invalid fixture config with CONFIG_INVALID', () => {
+  const raw = JSON.parse(readFileSync(fixture('invalid', 'invalid-repo-config.json'), 'utf8'));
+  assert.equal(raw.version, 2);
+  assert.throws(
+    () => loadRepoConfig(fixture('invalid', 'invalid-repo-config.json'), { root: workspacePath('.') }),
+    (error: unknown) => error instanceof ConfigError && error.code === 'CONFIG_INVALID',
+  );
+});
