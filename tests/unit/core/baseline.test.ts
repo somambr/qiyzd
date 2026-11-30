@@ -35,3 +35,36 @@ test('committed announcements match migration baseline and LF UTF-8 contract', (
     assert.equal(file.content.includes('WWW.98RY.VIP'), false);
   }
 });
+
+test('announcement front matter and defanged domain index match baseline', () => {
+  const announcement = readCommitted('content/announcements/legacy-announcement-20260924.md');
+  assert.match(announcement, /^---\nid: "legacy-announcement-20260924"/);
+  assert.match(announcement, /title: "免费技巧，两期必中，轻松上岸"/);
+  assert.match(announcement, /date: "2026-09-24"/);
+  assert.match(announcement, /sourceSha256: "d83e45bad0236322b2685a2a4d5c8547445dfc61ec1fb0efba0a34dade64f3ff"/);
+  assert.match(announcement, /encoding: "utf-8"/);
+  assert.match(announcement, /lineEnding: "LF"/);
+  assert.match(announcement, /defangedLinks: true/);
+  assert.match(announcement, /category: "legacy-announcement"/);
+  assert.match(announcement, /## 去活化域名索引/);
+  assert.ok(announcement.includes('[98ry[.]vip]'));
+  assert.ok(announcement.includes('[66jx[.]cc]'));
+  assert.ok(announcement.includes('| `66ry[.]vip` | 1 |'));
+  assert.ok(announcement.includes('| `gips0[.]baidu.com/it/u=2037376619,304691256&fm=3066` | 20 |'));
+});
+
+test('keyword-list and digest-feed announcements preserve expected counts and null links', () => {
+  const keywords = readCommitted('content/announcements/legacy-keyword-list-20260924.md');
+  assert.match(keywords, /^---\nid: "legacy-keyword-list-20260924"/);
+  assert.match(keywords, /keywordCount: 151/);
+  assert.match(keywords, /- 去重后条目：151/);
+  assert.equal((keywords.match(/^\| .+ \| [A-Z0-9.]+ \| `[^`]+` \| \d+ \|$/gm) ?? []).length, BASELINE.keywordCount);
+
+  const digest = readCommitted('content/announcements/legacy-digest-feed-20260924.md');
+  assert.match(digest, /^---\nid: "legacy-digest-feed-20260924"/);
+  assert.match(digest, /digestItemCount: 18/);
+  assert.match(digest, /unresolvedSourceLinks: 18/);
+  assert.match(digest, /\| digest-01 \|/);
+  assert.match(digest, /\| digest-18 \|/);
+  assert.equal((digest.match(/\| null \|/g) ?? []).length, BASELINE.unresolvedSourceLinks);
+});
