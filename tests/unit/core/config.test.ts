@@ -35,3 +35,19 @@ test('validatePipelineConfig rejects malformed roots, versions, and timestamps',
   assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, generatedAt: '2026/10/28' }), /ISO-8601/);
   assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, strict: 'true' }), /strict must be a boolean/);
 });
+
+test('validatePipelineConfig rejects path traversal and overlapping directories', () => {
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, schemaPath: '../escape.json' }), /Unsafe relative/);
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, baselinePath: '' }), /non-empty string/);
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, outputDir: 'content/generated' }), /must not overlap/);
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, contentDir: 'dist' }), /must not overlap/);
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, archivePath: 'a\\b.md' }), /Unsafe relative/);
+});
+
+test('validatePipelineConfig validates limits and glob arrays', () => {
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, limits: {} }), /limits must be an object/);
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, limits: { ...DEFAULT_PIPELINE_CONFIG.limits, maxFiles: 0 } }), /positive integer/);
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, limits: { ...DEFAULT_PIPELINE_CONFIG.limits, maxErrors: 1.5 } }), /positive integer/);
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, include: [] }), /non-empty array/);
+  assertConfigInvalid(() => validatePipelineConfig({ ...DEFAULT_PIPELINE_CONFIG, exclude: [''] }), /invalid pattern/);
+});
