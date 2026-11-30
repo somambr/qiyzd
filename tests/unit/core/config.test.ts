@@ -11,3 +11,11 @@ function assertConfigInvalid(fn: () => unknown, pattern?: RegExp): void {
     return pattern ? pattern.test(error.message) : true;
   });
 }
+
+test('default pipeline config satisfies validation', () => {
+  const config = validatePipelineConfig(DEFAULT_PIPELINE_CONFIG);
+  assert.equal(config.version, 1);
+  assert.equal(config.contentDir, 'content');
+  assert.equal(config.outputDir, 'dist');
+  assert.equal(config.limits.maxDocumentBytes, 5242880);
+});
