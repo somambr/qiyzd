@@ -97,3 +97,10 @@ test('committed index and migration map satisfy schema and baseline summary', ()
     derivedArtifactsOnly: true,
   });
 });
+
+test('committed archive checksum agrees with config/baseline.json', () => {
+  const baseline = loadBaseline(CONFIG.paths.baseline, { root: workspacePath('.') });
+  assert.equal(baseline.preservation.sha256, BASELINE.archiveSha256);
+  const archiveBytes = readFileSync(workspacePath(CONFIG.paths.archive));
+  assert.equal(createHash('sha256').update(archiveBytes).digest('hex'), BASELINE.archiveSha256);
+});
