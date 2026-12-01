@@ -29,3 +29,23 @@ test('path helpers normalize separators and reject traversal', () => {
     assertLoaderError('PATH_OUT_OF_BOUNDS', () => assertSafeRelativePath(bad));
   }
 });
+
+test('loadBytes enforces containment, size, and file-type guards', () => {
+  const temp = createTempWorkspace();
+  try {
+    temp.write('small.txt', 'hello');
+    temp.write('empty.txt', '');
+    const loaded = loadBytes('small.txt', { root: temp.root });
+    assert.deepEqual([...loaded.bytes], [...Buffer.from('hello', 'utf8')]);
+    assert.equal(loaded.path, resolve(temp.root, 'small.txt'));
+
+    assertLoaderError('FILE_NOT_FOUND', () => loadBytes('missing.txt', { root: temp.root }));
+    assertLoaderError('EMPTY_FILE', () => loadBytes('empty.txt', { root: temp.root }));
+    assertLoaderError('NOT_A_FILE', () => loadBytes('.', { root: temp.root }));
+    assertLoaderError('FILE_TOO_LARGE', () => loadBytes('small.txt', { root: temp.root, maxBytes: 3 }));
+    assertLoaderError('IO_ERROR', () => loadBytes('small.txt', { root: temp.root, maxBytes: 0 }));
+    assertLoaderError('PATH_OUT_OF_BOUNDS', () => loadBytes('../outside.txt', { root: temp.root }));
+  } finally {
+    temp.cleanup();
+  }
+});
