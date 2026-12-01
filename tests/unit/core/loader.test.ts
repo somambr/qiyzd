@@ -9,3 +9,23 @@ import { CONFIG, createTempWorkspace, fixture, workspacePath } from '../../helpe
 function assertLoaderError(code: string, fn: () => unknown): void {
   assert.throws(fn, (error: unknown) => error instanceof LoaderError && error.code === code, `expected ${code}`);
 }
+
+test('path helpers normalize separators and reject traversal', () => {
+  assert.equal(toPosixPath('./a\\b\\c.md'), 'a/b/c.md');
+  assert.equal(resolveDocumentPath('content/index.json', workspacePath('.')), workspacePath('content/index.json'));
+  assert.equal(resolveDocumentPath(workspacePath('content/index.json')), workspacePath('content/index.json'));
+  assertLoaderError('IO_ERROR', () => resolveDocumentPath(''));
+  assertLoaderError('IO_ERROR', () => resolveDocumentPath('   '));
+  assertLoaderError('PATH_OUT_OF_BOUNDS', () => resolveDocumentPath('a\0b'));
+  assertLoaderError('IO_ERROR', () => resolveContainedPath('', workspacePath('.')));
+  assertLoaderError('PATH_OUT_OF_BOUNDS', () => resolveContainedPath('a\0b', workspacePath('.')));
+  assertLoaderError('PATH_OUT_OF_BOUNDS', () => resolveContainedPath('../outside.md', workspacePath('.')));
+  assertLoaderError('PATH_OUT_OF_BOUNDS', () => resolveContainedPath(workspacePath('package.json'), workspacePath('content')));
+  assert.equal(resolveContainedPath('content/index.json', workspacePath('.')), workspacePath('content/index.json'));
+  assert.equal(resolveContainedPath(workspacePath('content/index.json'), workspacePath('.')), workspacePath('content/index.json'));
+
+  assert.doesNotThrow(() => assertSafeRelativePath('content/announcements/a.md'));
+  for (const bad of ['', '  ', '/abs/path.md', '../escape.md', 'a/../b.md', 'a/..', 'C:/abs.md', 'a\0b', 'a\\b.md', 'a//b.md']) {
+    assertLoaderError('PATH_OUT_OF_BOUNDS', () => assertSafeRelativePath(bad));
+  }
+});
