@@ -73,3 +73,37 @@ test('buildInventory computes deterministic sha256 and line counts', () => {
   assert.equal(inventory.sha256, '3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea');
   assert.throws(() => buildInventory('x', new Uint8Array()), DocumentAnalysisError);
 });
+
+test('extractLinks and countDomainOccurrences detect fullwidth, ASCII, HTTP, and image links', () => {
+  const text = [
+    'Visit https://WWW.98RY.VIP/open?x=1 and （ＷＷＷ．６６ＲＹ．ＶＩＰ）',
+    '![image](gips0[.]baidu.com/it/u=1)',
+    'again 66ry.vip and 66RY.VIP',
+  ].join('\n');
+  const links = extractLinks(text);
+  assert.ok(links.some((l) => l.kind === 'http-url' && l.line === 1 && l.normalized.includes('98RY.VIP')));
+  assert.ok(links.some((l) => l.kind === 'fullwidth-domain' && l.normalized === 'WWW.66RY.VIP'));
+  assert.ok(links.some((l) => l.kind === 'markdown-image' && l.line === 2));
+  assert.ok(links.some((l) => l.kind === 'ascii-domain' && l.normalized === '66RY.VIP' && l.line === 3));
+  assert.equal(links.some((l) => l.kind === 'ascii-domain' && l.line === 1), true);
+  assert.equal(extractLinks('plain text without links').length, 0);
+  const counts = countDomainOccurrences('６６ＲＹ．ＶＩＰ 66RY.VIP www.98ry.vip');
+  assert.equal(counts['66RY.VIP'], 2);
+  assert.equal(counts['98RY.VIP'], 1);
+  assert.deepEqual(countDomainOccurrences('no domains here'), {});
+});
+
+test('validateLinkTarget allows http(s) and rejects unsafe or malformed targets', () => {
+  assert.equal(validateLinkTarget(' https://www.98ry.vip/open?x=1 '), 'https://www.98ry.vip/open?x=1');
+  assert.equal(validateLinkTarget('http://66ry.vip'), 'http://66ry.vip');
+  assert.equal(validateLinkTarget('example.com/path'), 'example.com/path');
+  assertParserCode('BAD_LINK', () => validateLinkTarget(''));
+  assertParserCode('BAD_LINK', () => validateLinkTarget('https://example.com/a b'));
+  assertParserCode('BAD_LINK', () => validateLinkTarget('x'.repeat(2049)));
+  assertParserCode('UNSAFE_PROTOCOL', () => validateLinkTarget('javascript:alert(1)'));
+  assertParserCode('UNSAFE_PROTOCOL', () => validateLinkTarget('data:text/html,<script>'));
+  assertParserCode('BAD_LINK', () => validateLinkTarget('mailto:someone@example.com'));
+  assertParserCode('BAD_LINK', () => validateLinkTarget('https:example.com'));
+  assertParserCode('BAD_LINK', () => validateLinkTarget('https://'));
+  assertParserCode('BAD_LINK', () => validateLinkTarget('https://bad host/path'));
+});
