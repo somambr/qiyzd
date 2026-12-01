@@ -49,3 +49,33 @@ test('loadBytes enforces containment, size, and file-type guards', () => {
     temp.cleanup();
   }
 });
+
+test('loadText rejects invalid UTF-8 and parseJson wraps syntax errors', () => {
+  const temp = createTempWorkspace();
+  try {
+    temp.write('invalid-utf8.bin', Uint8Array.from([0xff, 0xfe, 0x80, 0x41]));
+    assertLoaderError('INVALID_ENCODING', () => loadText('invalid-utf8.bin', { root: temp.root }));
+    assertLoaderError('PARSE_FAILED', () => loadJsonDocument('invalid/malformed.json', 'document', { root: workspacePath('tests/fixtures') }));
+    assertLoaderError('SCHEMA_LOAD_FAILED', () => parseJson('', 'SCHEMA_LOAD_FAILED', 'content schema'));
+    assertLoaderError('SCHEMA_LOAD_FAILED', () => parseJson('{oops', 'SCHEMA_LOAD_FAILED', 'content schema'));
+    assert.deepEqual(parseJson<{ ok: boolean }>('{"ok":true}', 'PARSE_FAILED', 'x'), { ok: true });
+  } finally {
+    temp.cleanup();
+  }
+});
+
+test('loadContentSchema and loadBaseline load committed configuration files', () => {
+  const schema = loadContentSchema(CONFIG.paths.schema, { root: workspacePath('.') });
+  assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.ok(schema.$defs?.contentIndex);
+  const baseline = loadBaseline(CONFIG.paths.baseline, { root: workspacePath('.') });
+  assert.equal(baseline.preservation.sha256, CONFIG.baselineAssertions.archiveSha256);
+  assertLoaderError('FILE_NOT_FOUND', () => loadContentSchema('config/missing-schema.json', { root: workspacePath('.') }));
+});
+
+test('fixture files expose expected valid and invalid inputs', () => {
+  assert.equal(loadText(fixture('valid', 'sample-utf8-lf.md'), { root: workspacePath('.') }).includes('66ry[.]vip'), true);
+  assertLoaderError('EMPTY_FILE', () => loadBytes(fixture('invalid', 'empty.txt'), { root: workspacePath('.') }));
+  assertLoaderError('PARSE_FAILED', () => loadJsonDocument(fixture('invalid', 'malformed.json'), 'document', { root: workspacePath('.') }));
+  assert.equal(MAX_DOCUMENT_BYTES, 5 * 1024 * 1024);
+});
