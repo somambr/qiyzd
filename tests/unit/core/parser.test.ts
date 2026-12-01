@@ -107,3 +107,40 @@ test('validateLinkTarget allows http(s) and rejects unsafe or malformed targets'
   assertParserCode('BAD_LINK', () => validateLinkTarget('https://'));
   assertParserCode('BAD_LINK', () => validateLinkTarget('https://bad host/path'));
 });
+
+test('extractMetadata and detectSections recognize legacy document structure', () => {
+  const text = [
+    '<h1>免费技巧，两期必中，轻松上岸: ＷＷＷ．６６ＪＸ．ＣＣ 点击进入注册即可</h1>',
+    '更新时间:2026-09-24 11:09:40 耀鑫ODNQXHR浩安',
+    '✅网：全网最有实力平台',
+    '✅网：导师一对一带玩',
+    '![alt](66ry[.]vip/a.png)',
+    'AI Builders Digest 今日热点快报  更新时间:2026-09-24 11:09',
+    '原标题：示例标题',
+  ].join('\n');
+  const metadata = extractMetadata(text);
+  assert.equal(metadata.title, '免费技巧，两期必中，轻松上岸: ＷＷＷ．６６ＪＸ．ＣＣ 点击进入注册即可');
+  assert.equal(metadata.updateTime, '2026-09-24 11:09:40');
+  assert.equal(metadata.updateAuthorToken, '耀鑫ODNQXHR浩安');
+  assert.match(metadata.digestHeader ?? '', /AI Builders Digest/);
+  assert.equal(metadata.digestEntries, 1);
+  assert.equal(metadata.promotionalKeywordEntries, 2);
+  assert.equal(metadata.externalImages, 1);
+  assert.deepEqual(extractMetadata('no metadata'), {
+    title: null,
+    updateTime: null,
+    updateAuthorToken: null,
+    digestHeader: null,
+    digestEntries: 0,
+    promotionalKeywordEntries: 0,
+    externalImages: 0,
+  });
+  assert.deepEqual(detectSections(text), [
+    { name: 'promotional-banner', startLine: 1, endLine: 2 },
+    { name: 'keyword-list', startLine: 3, endLine: 5 },
+    { name: 'digest-feed', startLine: 6, endLine: 7 },
+  ]);
+  assert.deepEqual(detectSections('plain line 1\nplain line 2'), [
+    { name: 'narrative', startLine: 1, endLine: 2 },
+  ]);
+});
