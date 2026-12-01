@@ -57,3 +57,15 @@ test('subclasses default to stable error codes and carry typed payloads', () => 
   assert.equal(new CliUsageError('help').code, 'CLI_HELP');
   assert.equal(new CliUsageError('--unknown').code, 'CLI_USAGE');
 });
+
+test('formatError and exitCodeForError map codes to stable CLI output', () => {
+  assert.equal(formatError(new ParserError('INVALID_DATE', 'bad date')), '[INVALID_DATE] bad date');
+  assert.equal(formatError(new Error('boom')), '[UNEXPECTED] boom');
+  assert.equal(formatError('string failure'), '[UNEXPECTED] string failure');
+  assert.equal(describeError(new Error('boom')), 'boom');
+  assert.equal(describeError(42), '42');
+  assert.equal(exitCodeForError(new CliUsageError('help')), EXIT_CODE.OK);
+  assert.equal(exitCodeForError(new CliUsageError('bad args')), EXIT_CODE.USAGE);
+  assert.equal(exitCodeForError(new LoaderError('IO_ERROR', 'io')), EXIT_CODE.FAILURE);
+  assert.equal(exitCodeForError(new Error('unknown')), EXIT_CODE.FAILURE);
+});
