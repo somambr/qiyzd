@@ -69,3 +69,12 @@ test('formatError and exitCodeForError map codes to stable CLI output', () => {
   assert.equal(exitCodeForError(new LoaderError('IO_ERROR', 'io')), EXIT_CODE.FAILURE);
   assert.equal(exitCodeForError(new Error('unknown')), EXIT_CODE.FAILURE);
 });
+
+test('toQiyzdError normalizes unknown values without losing information', () => {
+  const original = new ConfigError('invalid');
+  assert.equal(toQiyzdError(original), original);
+  const wrapped = toQiyzdError('thrown string', 'UNEXPECTED');
+  assert.equal(wrapped.code, 'UNEXPECTED');
+  assert.equal(wrapped.message, 'thrown string');
+  assert.equal(wrapped.cause, 'thrown string');
+});
