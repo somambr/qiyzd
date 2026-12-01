@@ -36,3 +36,33 @@ test('pathToId derives stable kebab-case identifiers', () => {
   assert.equal(pathToId('content/index.json'), 'content-index');
   assert.equal(pathToId('content/announcements/legacy-announcement-20260924.md'), 'content-announcements-legacy-announcement-20260924');
 });
+
+test('buildContentCatalog sorts files, counts diagnostics, and rejects unsafe paths', () => {
+  const catalog = buildContentCatalog(
+    [
+      inspection({ path: 'content/announcements/b.md', diagnostics: [{ path: 'content/announcements/b.md', line: 1, code: 'MISSING_METADATA', severity: 'error', message: 'missing' }] }),
+      inspection({ path: 'content/announcements/a.md', id: 'custom-id', diagnostics: [{ path: 'content/announcements/a.md', line: 2, code: 'W', severity: 'warning', message: 'warn' }] }),
+    ],
+    { generatedAt: '2026-10-28T00:00:00Z', contentDir: 'content' },
+  );
+  assert.equal(catalog.documentType, 'content-catalog');
+  assert.equal(catalog.schemaVersion, 1);
+  assert.equal(catalog.fileCount, 2);
+  assert.equal(catalog.errorCount, 1);
+  assert.equal(catalog.warningCount, 1);
+  assert.deepEqual(catalog.files.map((f) => f.path), ['content/announcements/a.md', 'content/announcements/b.md']);
+  assert.equal(catalog.files[0].id, 'custom-id');
+  assert.equal(catalog.files[1].id, pathToId('content/announcements/b.md'));
+  assert.throws(() => buildContentCatalog([inspection({ path: '../escape.md' })], { generatedAt: '2026-10-28T00:00:00Z', contentDir: 'content' }), LoaderError);
+});
+
+test('serializeCatalog and sha256Text produce deterministic LF output', () => {
+  const catalog = buildContentCatalog([inspection()], { generatedAt: '2026-10-28T00:00:00Z', contentDir: 'content' });
+  const serialized = serializeCatalog(catalog, 'dist/catalog.json');
+  assert.ok(serialized.endsWith('\n'));
+  assert.ok(!serialized.includes('\r'));
+  const sha = sha256Text(serialized);
+  assert.match(sha, /^[0-9a-f]{64}$/);
+  assert.equal(sha, sha256Text(serialized));
+  assert.throws(() => serializeCatalog({ bad: BigInt(1) } as unknown as typeof catalog, 'dist/catalog.json'), RendererError);
+});
