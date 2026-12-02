@@ -12,3 +12,37 @@ import { ContentSchemaError, ValidationError } from '../../../src/core/errors/in
 import { CONFIG, fixture, workspacePath } from '../../helpers.ts';
 
 const schema = loadContentSchema(CONFIG.paths.schema, { root: workspacePath('.') });
+
+test('validateNode covers type, const, enum, pattern, minLength, minimum, and minItems', () => {
+  const node: JsonSchemaNode = {
+    type: 'object',
+    required: ['name', 'count', 'tags'],
+    properties: {
+      name: { type: 'string', minLength: 2, pattern: '^[a-z]+$' },
+      count: { type: 'integer', minimum: 1 },
+      tags: { type: 'array', minItems: 1, items: { type: 'string', enum: ['a', 'b'] } },
+      kind: { const: 'fixed' },
+    },
+    additionalProperties: false,
+  };
+  const root: JsonSchemaRoot = { $defs: {} };
+  assert.deepEqual(validateNode({ name: 'abc', count: 1, tags: ['a'], kind: 'fixed' }, node, root), []);
+  const errors = validateNode(
+    { name: 'A', count: 0, tags: [], extra: true, kind: 'other' },
+    node,
+    root,
+    '$',
+  );
+  assert.ok(errors.some((e) => e.includes('minLength 2')));
+  assert.ok(errors.some((e) => e.includes('does not match')));
+  assert.ok(errors.some((e) => e.includes('below minimum 1')));
+  assert.ok(errors.some((e) => e.includes('minItems 1')));
+  assert.ok(errors.some((e) => e.includes('expected const')));
+  assert.ok(errors.some((e) => e.includes('unexpected property "extra"')));
+  assert.ok(errors.some((e) => e.includes('missing required property')));
+  assert.ok(validateNode('x', { type: ['string', 'null'] }, root).length === 0);
+  assert.ok(validateNode(null, { type: ['string', 'null'] }, root).length === 0);
+  assert.ok(validateNode(1.5, { type: 'integer' }, root).some((e) => e.includes('expected type integer')));
+  assert.ok(validateNode(1.5, { type: 'number' }, root).length === 0);
+  assert.ok(validateNode('x', { enum: ['a', 'b'] }, root).some((e) => e.includes('not in enum')));
+});
