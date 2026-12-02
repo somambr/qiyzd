@@ -57,3 +57,15 @@ test('validateNode resolves $ref and rejects unsupported schemas', () => {
   assert.throws(() => validateNode('x', { $ref: '#/$defs/missing' }, root), ContentSchemaError);
   assert.throws(() => validateNode('x', { type: 'symbol' }, root), ContentSchemaError);
 });
+
+test('oneOf requires exactly one matching branch', () => {
+  const root: JsonSchemaRoot = {
+    oneOf: [{ type: 'string' }, { type: 'number' }],
+  };
+  assert.deepEqual(validateNode('ok', root, root), []);
+  assert.deepEqual(validateNode(7, root, root), []);
+  const errors = validateNode(true, root, root);
+  assert.equal(errors[0], '$: expected exactly one oneOf branch, matched 0');
+  const both: JsonSchemaRoot = { oneOf: [{ minLength: 1 }, { type: 'string' }] };
+  assert.equal(validateNode('ok', both, both)[0], '$: expected exactly one oneOf branch, matched 2');
+});
