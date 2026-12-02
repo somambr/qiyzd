@@ -46,3 +46,14 @@ test('validateNode covers type, const, enum, pattern, minLength, minimum, and mi
   assert.ok(validateNode(1.5, { type: 'number' }, root).length === 0);
   assert.ok(validateNode('x', { enum: ['a', 'b'] }, root).some((e) => e.includes('not in enum')));
 });
+
+test('validateNode resolves $ref and rejects unsupported schemas', () => {
+  const root: JsonSchemaRoot = {
+    $defs: { 'a/b': { type: 'string', minLength: 3 } },
+  };
+  assert.deepEqual(validateNode('abcd', { $ref: '#/$defs/a~1b' }, root), []);
+  assert.ok(validateNode('a', { $ref: '#/$defs/a~1b' }, root).some((e) => e.includes('minLength 3')));
+  assert.throws(() => validateNode('x', { $ref: 'external.json#/x' }, root), ContentSchemaError);
+  assert.throws(() => validateNode('x', { $ref: '#/$defs/missing' }, root), ContentSchemaError);
+  assert.throws(() => validateNode('x', { type: 'symbol' }, root), ContentSchemaError);
+});
