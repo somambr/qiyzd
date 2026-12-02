@@ -144,3 +144,32 @@ test('extractMetadata and detectSections recognize legacy document structure', (
     { name: 'narrative', startLine: 1, endLine: 2 },
   ]);
 });
+
+test('date, host, URL, and title normalizers enforce strict boundaries', () => {
+  assert.equal(normalizeDate('更新时间:2026-09-24 11:09:40'), '2026-09-24');
+  assertParserCode('INVALID_DATE', () => normalizeDate('no date'));
+  assertParserCode('INVALID_DATE', () => normalizeDate('2026-02-30'));
+  assertParserCode('INVALID_DATE', () => normalizeDate('2026-13-01'));
+  assert.equal(defangHost('６６ＲＹ．ＶＩＰ'), '66ry[.]vip');
+  assert.equal(defangHost('https://WWW.98RY.VIP/path?q=1'), '98ry[.]vip');
+  assert.equal(defangUrl('https://WWW.98RY.VIP/open?x=1'), '98ry[.]vip/open?x=1');
+  assert.equal(defangUrl('66ry.vip'), '66ry[.]vip');
+  assertParserCode('INVALID_HOST', () => defangHost('!!!'));
+  assertParserCode('INVALID_HOST', () => defangHost('localhost'));
+  assert.equal(normalizeTitle(' 免费技巧，两期必中，轻松上岸: ＷＷＷ．６６ＪＸ．ＣＣ 点击进入注册即可 '), '免费技巧，两期必中，轻松上岸');
+  assertParserCode('EMPTY_TITLE', () => normalizeTitle('http://66ry.vip 点击进入注册即可'));
+  assert.equal(normalizeSource('  ＡＩ　Builders\nDigest  '), 'AI Builders Digest');
+});
+
+test('parser fixtures validate encoding and metadata baseline', () => {
+  const lf = workspacePath(fixture('valid', 'sample-utf8-lf.md'));
+  const crlfBom = workspacePath(fixture('valid', 'sample-utf8-crlf-bom.md'));
+  const lfInfo = analyzeEncoding(readFileSync(lf));
+  assert.equal(lfInfo.lineEnding, 'LF');
+  assert.equal(lfInfo.validUtf8, true);
+  const bomInfo = analyzeEncoding(readFileSync(crlfBom));
+  assert.equal(bomInfo.hasBom, true);
+  assert.equal(bomInfo.lineEnding, 'CRLF');
+  assert.equal(extractMetadata(readFileSync(crlfBom, 'utf8')).updateAuthorToken, '耀鑫ODNQXHR浩安');
+  assert.equal(CONFIG.baselineAssertions.archiveSha256.length, 64);
+});
