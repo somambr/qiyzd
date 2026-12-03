@@ -69,3 +69,26 @@ test('oneOf requires exactly one matching branch', () => {
   const both: JsonSchemaRoot = { oneOf: [{ minLength: 1 }, { type: 'string' }] };
   assert.equal(validateNode('ok', both, both)[0], '$: expected exactly one oneOf branch, matched 2');
 });
+
+test('validateContentDocument accepts committed fixtures and rejects invalid documents', () => {
+  const valid = JSON.parse(readFileSync(fixture('valid', 'sample.json'), 'utf8'));
+  assert.deepEqual(validateContentDocument(valid, schema), { valid: true, errors: [] });
+  const invalid = JSON.parse(readFileSync(fixture('invalid', 'invalid-content-index.json'), 'utf8'));
+  const result = validateContentDocument(invalid, schema);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((e) => e.includes('lineEnding')));
+  assert.ok(result.errors.some((e) => e.includes('sourceArchive.path')));
+  assert.ok(result.errors.some((e) => e.includes('sourceArchive.sha256')));
+  assert.ok(result.errors.some((e) => e.includes('entries[0].date')));
+  assert.ok(result.errors.some((e) => e.includes('unexpected property "unexpected"')));
+  assert.deepEqual(validateContentDocument(null, schema).errors, ['$: expected exactly one oneOf branch, matched 0']);
+});
+
+test('assertValidContentDocument and assertLfUtf8NoBom throw typed errors', () => {
+  const valid = JSON.parse(readFileSync(fixture('valid', 'sample.json'), 'utf8'));
+  assert.doesNotThrow(() => assertValidContentDocument(valid, schema));
+  assert.throws(() => assertValidContentDocument({ documentType: 'unknown' }, schema), ContentSchemaError);
+  assert.doesNotThrow(() => assertLfUtf8NoBom('line 1\nline 2\n', 'content/index.json'));
+  assert.throws(() => assertLfUtf8NoBom('line 1\r\n', 'content/index.json'), ValidationError);
+  assert.throws(() => assertLfUtf8NoBom('\ufeffline 1\n', 'content/index.json'), ValidationError);
+});
